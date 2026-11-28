@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { machines } from "@/data/machines";
-
+export const metadata = { title: "ماشین‌آلات" };
 export default function MachinesPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">

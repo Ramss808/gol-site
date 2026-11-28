@@ -1,5 +1,5 @@
 import ContactForm from "./ContactForm";
-
+export const metadata = { title: "قطعات" };
 export default function ContactPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">

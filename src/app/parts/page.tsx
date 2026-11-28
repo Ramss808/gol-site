@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { parts } from "@/data/parts";
-
+export const metadata = { title: "تماس با ما" };
 export default function PartsPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">

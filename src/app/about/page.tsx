@@ -24,7 +24,7 @@ const clients = [
   "فولاد خراسان",
   "شرکت آلومینای ایران",
 ];
-
+export const metadata = { title: "درباره ما" };
 export default function AboutPage() {
   return (
     <main>
