@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parts } from "@/data/parts";
-export const instant = false;
 export function generateStaticParams() {
   return parts.map((part) => ({ slug: part.slug }));
 }
