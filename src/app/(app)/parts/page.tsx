@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
-
+import { categories } from "@/lib/categories";
 export const metadata = { title: "قطعات" };
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,17 @@ export default async function PartsPage() {
       <p className="mt-2 text-gray-600">
         نمونه‌ای از قطعاتی که طراحی، ساخت و بازسازی می‌کنیم.
       </p>
-
+            <div className="mt-6 flex flex-wrap gap-2">
+        {categories.map((c) => (
+          <Link
+            key={c.slug}
+            href={`/categories/${c.slug}`}
+            className="rounded-full border border-brand-700/30 px-4 py-1 text-sm text-brand-900 hover:bg-brand-300/20"
+          >
+            {c.title}
+          </Link>
+        ))}
+      </div>
       {parts.length === 0 && (
         <p className="mt-10 text-gray-500">هنوز قطعه‌ای ثبت نشده است.</p>
       )}

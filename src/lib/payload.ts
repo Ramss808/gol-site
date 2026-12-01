@@ -12,6 +12,7 @@ export type PartDoc = {
   name: string;
   slug: string;
   summary: string;
+  category?: string | null;
   description?: string | null;
   image?: MediaDoc | number | string | null;
   specs?: { id?: string | null; label: string; value: string }[] | null;

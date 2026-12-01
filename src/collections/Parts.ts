@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-
+import { categories } from '../lib/categories'
 export const Parts: CollectionConfig = {
   slug: 'parts',
   admin: { useAsTitle: 'name' },
@@ -13,6 +13,13 @@ export const Parts: CollectionConfig = {
       unique: true,
       label: 'آدرس (انگلیسی، بدون فاصله)',
     },
+     {
+      name: 'category',
+      type: 'select',
+      label: 'دسته‌بندی',
+      options: categories.map((c) => ({ label: c.title, value: c.slug })),
+    }
+    ,
     { name: 'summary', type: 'textarea', required: true, label: 'توضیح کوتاه' },
     { name: 'description', type: 'textarea', label: 'توضیح کامل' },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'عکس اصلی' },
