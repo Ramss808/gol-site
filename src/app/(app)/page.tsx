@@ -1,60 +1,162 @@
+import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import VideoHero from "@/components/VideoHero";
+import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
 
-const stats = [
-  { value: "۱۴۰۰", label: "سال تأسیس" },
-  { value: "۷", label: "دستگاه تراش CNC" },
-  { value: "۳", label: "دستگاه فرز CNC" },
-  { value: "۵۶", label: "اینچ، بزرگ‌ترین توپی بازسازی‌شده" },
+export const dynamic = "force-dynamic";
+
+
+const processSteps = [
+  "جوشکاری تخصصی",
+  "ماشینکاری دقیق",
+  "سنگ‌زنی و لپینگ",
+  "آبکاری الکترولس نیکل",
+  "کنترل ابعادی",
+  "کنترل کیفیت نهایی",
 ];
 
-export default function Home() {
+export default async function Home() {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "parts",
+    limit: 6,
+    sort: "-createdAt",
+  });
+  const parts = docs as unknown as PartDoc[];
+
   return (
     <main>
-      <section className="bg-brand-900 px-6 py-24 text-white">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="text-5xl font-bold">گیتی صنعت بزرگمهر</h1>
-          <p className="mt-4 max-w-2xl text-xl text-brand-300">
-            طراحی، ساخت و بازسازی قطعات صنعتی نفت، گاز، پتروشیمی و فولاد
-          </p>
-          <div className="mt-8 flex gap-4">
-            <Link
-              href="/parts"
-              className="rounded bg-brand-300 px-6 py-3 font-bold text-brand-900 hover:bg-white"
-            >
-              مشاهده قطعات
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded border border-brand-300 px-6 py-3 hover:bg-brand-700"
-            >
-              درخواست استعلام
-            </Link>
-          </div>
+      {/* بخش بالای صفحه با ویدیو */}
+      <VideoHero>
+        <span className="inline-block rounded-full border border-brand-300/40 px-4 py-1 text-sm text-brand-300">
+          پیشرو در فهرست بلند سازندگان صنعت نفت، گاز و پتروشیمی
+        </span>
+        <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.4] md:text-5xl">
+          ساخت و بازسازی قطعات حساس صنایع نفت، گاز و پتروشیمی
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-brand-300">
+          طراحی، مهندسی معکوس و ماشینکاری دقیق قطعات از فولادهای آلیاژی و
+          سوپرآلیاژها، با هدف کاهش وابستگی صنایع کشور به واردات.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Link
+            href="/parts"
+            className="rounded bg-brand-300 px-8 py-3 font-bold text-brand-900 transition hover:bg-white"
+          >
+            مشاهده قطعات
+          </Link>
+          <Link
+            href="/contact"
+            className="rounded border border-brand-300 px-8 py-3 transition hover:bg-brand-700"
+          >
+            درخواست استعلام
+          </Link>
         </div>
-      </section>
+      </VideoHero>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {stats.map((item) => (
-            <div key={item.label} className="rounded border p-6 text-center">
-              <p className="text-4xl font-bold text-brand-700">{item.value}</p>
-              <p className="mt-2 text-gray-600">{item.label}</p>
+    
+
+      {/* قطعات */}
+      {parts.length > 0 && (
+        <section className="bg-gray-50 px-6 py-24">
+          <div className="mx-auto max-w-6xl">
+                        <Reveal>
+              <div className="flex justify-end">
+                <Link href="/parts" className="text-brand-700 hover:underline">
+                  همه‌ی قطعات ←
+                </Link>
+              </div>
+            </Reveal>
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {parts.map((part) => {
+                const src = imageUrl(part.image);
+                return (
+                  <Reveal key={part.slug}>
+                    <Link
+                      href={`/parts/${part.slug}`}
+                      className="group block overflow-hidden rounded-lg border bg-white transition hover:-translate-y-1 hover:shadow-xl"
+                    >
+                      <div className="relative aspect-[4/3] bg-gray-100">
+                        {src && (
+                          <Image
+                            src={src}
+                            alt={part.name}
+                            fill
+                            className="object-cover transition duration-500 group-hover:scale-105"
+                          />
+                        )}
+                      </div>
+                      <div className="p-5">
+                        <h3 className="font-bold text-brand-900">
+                          {part.name}
+                        </h3>
+                        <p className="mt-1 text-sm text-gray-600">
+                          {part.summary}
+                        </p>
+                      </div>
+                    </Link>
+                  </Reveal>
+                );
+              })}
             </div>
-          ))}
+          </div>
+        </section>
+      )}
+
+      {/* پروژه‌ی شاخص */}
+      <section className="relative overflow-hidden bg-brand-900 px-6 py-24 text-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 top-0 select-none text-[22rem] font-bold leading-none text-white/5"
+        >
+          ۵۶
+        </div>
+        <div className="relative mx-auto max-w-6xl">
+          <Reveal>
+            <p className="text-brand-300">پروژه‌ی شاخص</p>
+            <h2 className="mt-2 max-w-2xl text-3xl font-bold leading-[1.5]">
+              خط تخصصی اورهال و بازسازی توپی شیر توپی تا سایز ۵۶ اینچ
+            </h2>
+            <p className="mt-6 max-w-3xl leading-8 text-brand-300">
+              این خط با هدف افزایش عمر مفید تجهیزات و کاهش هزینه‌ی تعمیرات و
+              تأمین قطعات راه‌اندازی شده است. تا امروز بیش از ۱۷ توپی در
+              سایزهای ۴۸ و ۵۶ اینچ بازسازی، تست و تحویل شده است.
+            </p>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {processSteps.map((step, i) => (
+                <li
+                  key={step}
+                  className="flex items-center gap-4 rounded border border-white/15 p-4"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-300 font-bold text-brand-900">
+                    {i + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-gray-50 px-6 py-16">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold text-brand-900">پروژه شاخص</h2>
-          <p className="mt-4 max-w-3xl leading-8 text-gray-700">
-            راه‌اندازی خط تخصصی ساخت، اورهال و بازسازی توپی شیرهای توپی تا
-            سایز ۵۶ اینچ. این فرآیند شامل جوشکاری تخصصی، ماشینکاری دقیق،
-            سنگ‌زنی، لپینگ، آبکاری الکترولس نیکل و کنترل کیفیت نهایی است. تا
-            امروز بیش از ۱۷ توپی در سایزهای ۴۸ و ۵۶ اینچ بازسازی، تست و تحویل
-            شده است.
+      {/* دعوت به استعلام */}
+      <section className="px-6 py-24">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-bold text-brand-900">
+            قطعه‌ی مورد نیاز خود را برایمان بفرستید
+          </h2>
+          <p className="mt-4 leading-8 text-gray-600">
+            نقشه، نمونه یا مشخصات فنی قطعه را ارسال کنید تا کارشناسان ما بررسی
+            و پاسخ دهند.
           </p>
-        </div>
+          <Link
+            href="/contact"
+            className="mt-8 inline-block rounded bg-brand-700 px-8 py-3 font-bold text-white transition hover:bg-brand-900"
+          >
+            درخواست استعلام
+          </Link>
+        </Reveal>
       </section>
     </main>
   );
