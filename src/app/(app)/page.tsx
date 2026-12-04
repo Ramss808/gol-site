@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import VideoHero from "@/components/VideoHero";
 import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
 import WordReveal from "@/components/WordReveal";
+import CategoryGrid from "@/components/CategoryGrid";
 export const dynamic = "force-dynamic";
 
 
@@ -80,7 +81,7 @@ export default async function Home() {
         </div>
       </VideoHero>
 
-    
+     <CategoryGrid />
 
       {/* قطعات */}
       {parts.length > 0 && (

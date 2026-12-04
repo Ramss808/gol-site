@@ -3,6 +3,7 @@ export type Category = {
   title: string;
   englishTitle: string;
   items: string[];
+  image?: string;
 };
 
 export const categories: Category[] = [
