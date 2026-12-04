@@ -2,9 +2,9 @@
 @import "vazirmatn/Vazirmatn-font-face.css";
 
 @theme {
-  --color-brand-900: #264a1a;
-  --color-brand-700: #4a7a23;
-  --color-brand-300: #a0d078;
+  --color-brand-900: #0f2747;
+  --color-brand-700: #1d4e89;
+  --color-brand-300: #8fb8e8;
   --font-sans: "Vazirmatn", sans-serif;
   --animate-fade-up: fade-up 0.8s ease-out both;
   --animate-spin-slow: spin 70s linear infinite;
@@ -60,4 +60,24 @@
 
 body {
   font-family: var(--font-sans);
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-word {
+  animation: word-in 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-word {
+    animation: none;
+  }
 }

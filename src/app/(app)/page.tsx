@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import VideoHero from "@/components/VideoHero";
 import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
-
+import WordReveal from "@/components/WordReveal";
 export const dynamic = "force-dynamic";
 
 
@@ -28,33 +28,41 @@ export default async function Home() {
   return (
     <main>
       {/* بخش بالای صفحه با ویدیو */}
-            <VideoHero>
-        <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white backdrop-blur motion-reduce:animate-none">
+                  <VideoHero>
+        <span
+          className="animate-word inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white backdrop-blur motion-reduce:animate-none"
+          style={{ animationDelay: "800ms" }}
+        >
           <span className="h-2 w-2 rounded-full bg-brand-300" />
           عضو فهرست بلند سازندگان صنعت نفت، گاز و پتروشیمی
         </span>
 
-        <h1
-          className="animate-fade-up mt-6 max-w-3xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl motion-reduce:animate-none"
-          style={{ animationDelay: "120ms" }}
-        >
-          ساخت و بازسازی قطعات حساس
+        <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl">
+          <WordReveal
+            text="ساخت و بازسازی قطعات حساس"
+            start={1300}
+            step={110}
+          />
           <span className="mt-2 block text-brand-300">
-            صنایع نفت، گاز و پتروشیمی
+            <WordReveal
+              text="صنایع نفت، گاز و پتروشیمی"
+              start={1300 + 5 * 110}
+              step={110}
+            />
           </span>
         </h1>
 
-        <p
-          className="animate-fade-up mt-6 max-w-xl text-base leading-8 text-white/90 text-shadow-lg md:text-lg motion-reduce:animate-none"
-          style={{ animationDelay: "240ms" }}
-        >
-          طراحی، مهندسی معکوس و ماشینکاری دقیق از فولادهای آلیاژی و
-          سوپرآلیاژها، برای کاهش وابستگی صنایع کشور به واردات.
+        <p className="mt-6 max-w-xl text-base leading-8 text-white/90 text-shadow-lg md:text-lg">
+          <WordReveal
+            text="طراحی، مهندسی معکوس و ماشینکاری دقیق از فولادهای آلیاژی و سوپرآلیاژها، برای کاهش وابستگی صنایع کشور به واردات."
+            start={2400}
+            step={45}
+          />
         </p>
 
         <div
-          className="animate-fade-up mt-10 flex flex-wrap gap-4 motion-reduce:animate-none"
-          style={{ animationDelay: "360ms" }}
+          className="animate-word mt-10 flex flex-wrap gap-4 motion-reduce:animate-none"
+          style={{ animationDelay: "3400ms" }}
         >
           <Link
             href="/parts"
