@@ -6,6 +6,56 @@
   --color-brand-700: #4a7a23;
   --color-brand-300: #a0d078;
   --font-sans: "Vazirmatn", sans-serif;
+  --animate-fade-up: fade-up 0.8s ease-out both;
+  --animate-spin-slow: spin 70s linear infinite;
+  --animate-spin-slow-reverse: spin-reverse 42s linear infinite;
+  --animate-grid-pan: grid-pan 40s linear infinite;
+  --animate-glow: glow 8s ease-in-out infinite;
+  --animate-flame: flame-flicker 4s ease-in-out infinite;
+  @keyframes spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes flame-flicker {
+    0%,
+    100% {
+      transform: scale(1, 1) skewX(0deg);
+    }
+    25% {
+      transform: scale(1.02, 1.05) skewX(-1.5deg);
+    }
+    50% {
+      transform: scale(0.99, 0.97) skewX(1deg);
+    }
+    75% {
+      transform: scale(1.01, 1.04) skewX(-0.8deg);
+    }
+  }
+  @keyframes grid-pan {
+    to {
+      background-position: 48px 48px;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
 }
 
 body {

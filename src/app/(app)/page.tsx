@@ -28,27 +28,44 @@ export default async function Home() {
   return (
     <main>
       {/* بخش بالای صفحه با ویدیو */}
-      <VideoHero>
-        <span className="inline-block rounded-full border border-brand-300/40 px-4 py-1 text-sm text-brand-300">
-          پیشرو در فهرست بلند سازندگان صنعت نفت، گاز و پتروشیمی
+            <VideoHero>
+        <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white backdrop-blur motion-reduce:animate-none">
+          <span className="h-2 w-2 rounded-full bg-brand-300" />
+          عضو فهرست بلند سازندگان صنعت نفت، گاز و پتروشیمی
         </span>
-        <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.4] md:text-5xl">
-          ساخت و بازسازی قطعات حساس صنایع نفت، گاز و پتروشیمی
+
+        <h1
+          className="animate-fade-up mt-6 max-w-3xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl motion-reduce:animate-none"
+          style={{ animationDelay: "120ms" }}
+        >
+          ساخت و بازسازی قطعات حساس
+          <span className="mt-2 block text-brand-300">
+            صنایع نفت، گاز و پتروشیمی
+          </span>
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-brand-300">
-          طراحی، مهندسی معکوس و ماشینکاری دقیق قطعات از فولادهای آلیاژی و
-          سوپرآلیاژها، با هدف کاهش وابستگی صنایع کشور به واردات.
+
+        <p
+          className="animate-fade-up mt-6 max-w-xl text-base leading-8 text-white/90 text-shadow-lg md:text-lg motion-reduce:animate-none"
+          style={{ animationDelay: "240ms" }}
+        >
+          طراحی، مهندسی معکوس و ماشینکاری دقیق از فولادهای آلیاژی و
+          سوپرآلیاژها، برای کاهش وابستگی صنایع کشور به واردات.
         </p>
-        <div className="mt-10 flex flex-wrap gap-4">
+
+        <div
+          className="animate-fade-up mt-10 flex flex-wrap gap-4 motion-reduce:animate-none"
+          style={{ animationDelay: "360ms" }}
+        >
           <Link
             href="/parts"
-            className="rounded bg-brand-300 px-8 py-3 font-bold text-brand-900 transition hover:bg-white"
+            className="group inline-flex items-center gap-3 rounded bg-brand-300 px-8 py-4 font-bold text-brand-900 transition hover:bg-white"
           >
             مشاهده قطعات
+            <span className="transition group-hover:-translate-x-1">←</span>
           </Link>
           <Link
             href="/contact"
-            className="rounded border border-brand-300 px-8 py-3 transition hover:bg-brand-700"
+            className="rounded border border-white/40 bg-white/10 px-8 py-4 text-white backdrop-blur transition hover:bg-white/20"
           >
             درخواست استعلام
           </Link>
