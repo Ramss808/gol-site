@@ -60,8 +60,7 @@ export default async function PartPage({
       )}
 
       <Link
-        href="/contact"
-        className="mt-8 inline-block rounded bg-brand-700 px-6 py-3 text-white hover:bg-brand-900"
+        href={`/contact?part=${encodeURIComponent(part.name)}`}
       >
         درخواست استعلام این قطعه
       </Link>

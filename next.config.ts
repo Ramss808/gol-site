@@ -1,15 +1,18 @@
-import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
+import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  
   turbopack: {
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+    },
+  },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "12MB",
     },
   },
 };

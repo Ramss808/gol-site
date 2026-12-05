@@ -11,12 +11,23 @@ type FindArgs = {
 
 type FindResult = { docs: unknown[]; totalDocs: number };
 
+type CreateArgs = {
+  collection: string;
+  data: Record<string, unknown>;
+  file?: { data: Buffer; mimetype: string; name: string; size: number };
+};
+
+type CreateResult = { id: number | string };
+
 export async function getPayloadClient() {
   const payload = await getPayload({ config });
   const find = payload.find.bind(payload) as unknown as (
     args: FindArgs
   ) => Promise<FindResult>;
-  return { find };
+  const create = payload.create.bind(payload) as unknown as (
+    args: CreateArgs
+  ) => Promise<CreateResult>;
+  return { find, create };
 }
 
 export type MediaDoc = { url?: string | null; alt?: string | null };
