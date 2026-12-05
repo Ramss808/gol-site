@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
-import { categories } from "@/lib/categories";
+import { productCategories } from "@/lib/categories";
 export const metadata = { title: "قطعات" };
 export const dynamic = "force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function PartsPage() {
         نمونه‌ای از قطعاتی که طراحی، ساخت و بازسازی می‌کنیم.
       </p>
             <div className="mt-6 flex flex-wrap gap-2">
-        {categories.map((c) => (
+        {productCategories.map((c) => (
           <Link
             key={c.slug}
             href={`/categories/${c.slug}`}

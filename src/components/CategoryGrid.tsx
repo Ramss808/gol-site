@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { categories } from "@/lib/categories";
-
+import { productCategories } from "@/lib/categories";
 export default function CategoryGrid() {
   return (
     <section className="px-6 py-24">
@@ -16,8 +15,8 @@ export default function CategoryGrid() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c, i) => (
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {productCategories.map((c, i) => (
             <Reveal key={c.slug}>
               <Link
                 href={`/categories/${c.slug}`}

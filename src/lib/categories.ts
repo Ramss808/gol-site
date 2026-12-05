@@ -17,6 +17,7 @@ export const categories: Category[] = [
       "سنگ‌زنی",
       "لپینگ",
       "اورهال",
+      "فولادهای دوپلکس و سوپردوپلکس، مونل (Monel) و هستلوی (Hastelloy)، حسب سفارش"
     ],
   },
   {
@@ -116,3 +117,8 @@ export const categories: Category[] = [
 export function getCategory(slug: string) {
   return categories.find((c) => c.slug === slug);
 }
+const serviceSlugs = ["coating", "materials"];
+
+export const productCategories = categories.filter(
+  (c) => !serviceSlugs.includes(c.slug)
+);

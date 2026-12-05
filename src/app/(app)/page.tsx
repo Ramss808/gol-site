@@ -6,6 +6,7 @@ import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
 import WordReveal from "@/components/WordReveal";
 import CategoryGrid from "@/components/CategoryGrid";
 import ClientLogos from "@/components/ClientLogos";
+import ServicesTeaser from "@/components/ServicesTeaser";
 export const dynamic = "force-dynamic";
 
 
@@ -83,6 +84,7 @@ export default async function Home() {
       </VideoHero>
 
      <CategoryGrid />
+     <ServicesTeaser />
 
       {/* قطعات */}
       {parts.length > 0 && (

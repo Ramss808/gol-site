@@ -21,6 +21,20 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "12MB",
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/categories/materials",
+        destination: "/materials",
+        permanent: false,
+      },
+      {
+        source: "/categories/coating",
+        destination: "/services",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default withPayload(nextConfig);

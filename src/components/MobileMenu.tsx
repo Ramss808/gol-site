@@ -27,7 +27,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
   }, [open]);
 
   return (
-    <div className="ms-auto md:hidden">
+    <div className="ms-auto lg:hidden">
       <button
         type="button"
         aria-label={open ? "بستن منو" : "باز کردن منو"}
