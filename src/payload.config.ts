@@ -10,6 +10,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Parts } from './collections/Parts'
 import { Machines } from './collections/Machines'
+import { Clients } from './collections/Clients'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -20,7 +21,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Parts, Machines, Inquiries, InquiryFiles],
+  collections: [Users, Media, Parts, Machines, Inquiries, InquiryFiles, Clients],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

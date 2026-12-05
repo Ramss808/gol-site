@@ -5,6 +5,7 @@ import VideoHero from "@/components/VideoHero";
 import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
 import WordReveal from "@/components/WordReveal";
 import CategoryGrid from "@/components/CategoryGrid";
+import ClientLogos from "@/components/ClientLogos";
 export const dynamic = "force-dynamic";
 
 
@@ -165,7 +166,7 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
-
+      <ClientLogos />
       {/* دعوت به استعلام */}
       <section className="px-6 py-24">
         <Reveal className="mx-auto max-w-3xl text-center">

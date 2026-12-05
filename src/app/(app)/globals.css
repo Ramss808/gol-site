@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant hover (&:hover);
 @import "vazirmatn/Vazirmatn-font-face.css";
 
 @theme {

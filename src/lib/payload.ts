@@ -50,6 +50,13 @@ export type MachineDoc = {
   summary: string;
   image?: MediaDoc | number | string | null;
 };
+export type ClientDoc = {
+  id: number | string;
+  name: string;
+  logo?: MediaDoc | number | string | null;
+  order?: number | null;
+  showOnHome?: boolean | null;
+};
 
 export function imageUrl(image: PartDoc["image"]): string | null {
   if (image && typeof image === "object" && image.url) return image.url;
