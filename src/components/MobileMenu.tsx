@@ -92,7 +92,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
             href="tel:09151025540"
             className="mt-3 block rounded border border-brand-700 px-6 py-4 text-center text-brand-700"
           >
-            تماس: ۰۹۱۵۱۰۲۵۵۴۰
+            تماس: ۰۹۱۵۱۰۲۵۵۴۰ - ۰۵۱۳۵۴۱۱۰۶۲
           </a>
         </div>
       )}

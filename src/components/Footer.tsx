@@ -7,7 +7,7 @@ export default function Footer() {
           مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲
         </p>
         <p className="mt-1 text-brand-300">
-          ۰۹۱۵۱۰۲۵۵۴۰ - ۰۹۹۲۷۴۶۴۱۶۴
+          ۰۹۱۵۱۰۲۵۵۴۰ - ۰۹۹۲۷۴۶۴۱۶۴ - ۰۵۱۳۵۴۱۱۰۶۲
         </p>
         <p className="mt-1 text-brand-300">gitisanat.bozorgmehr@gmail.com</p>
       </div>

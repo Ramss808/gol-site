@@ -13,7 +13,7 @@ export default function ContactPage() {
           </p>
           <p>
             <span className="font-bold text-brand-900">تلفن: </span>
-            ۰۹۱۵۱۰۲۵۵۴۰ - ۰۹۹۲۷۴۶۴۱۶۴
+            ۰۹۱۵۱۰۲۵۵۴۰ - ۰۹۹۲۷۴۶۴۱۶۴ - ۰۵۱۳۵۴۱۱۰۶۲
           </p>
           <p>
             <span className="font-bold text-brand-900">ایمیل: </span>
