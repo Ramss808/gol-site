@@ -37,7 +37,7 @@ export default async function Home() {
           style={{ animationDelay: "800ms" }}
         >
           <span className="h-2 w-2 rounded-full bg-brand-300" />
-          عضو فهرست بلند سازندگان صنعت نفت، گاز و پتروشیمی
+عضو فهرست بلند سازندگان و تامین کنندگان مجاز  نفت و گاز (AVL)
         </span>
 
         <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl">

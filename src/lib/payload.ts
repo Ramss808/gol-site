@@ -19,6 +19,12 @@ type CreateArgs = {
 
 type CreateResult = { id: number | string };
 
+type UpdateArgs = {
+  collection: string;
+  id: number | string;
+  data: Record<string, unknown>;
+};
+
 export async function getPayloadClient() {
   const payload = await getPayload({ config });
   const find = payload.find.bind(payload) as unknown as (
@@ -27,7 +33,10 @@ export async function getPayloadClient() {
   const create = payload.create.bind(payload) as unknown as (
     args: CreateArgs
   ) => Promise<CreateResult>;
-  return { find, create };
+  const update = payload.update.bind(payload) as unknown as (
+    args: UpdateArgs
+  ) => Promise<unknown>;
+  return { find, create, update };
 }
 
 export type MediaDoc = { url?: string | null; alt?: string | null };
@@ -50,6 +59,7 @@ export type MachineDoc = {
   summary: string;
   image?: MediaDoc | number | string | null;
 };
+
 export type ClientDoc = {
   id: number | string;
   name: string;
