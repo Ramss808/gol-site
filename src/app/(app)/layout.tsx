@@ -12,7 +12,11 @@ export const metadata: Metadata = {
   },
   description:
     "طراحی، ساخت و بازسازی قطعات صنعتی نفت، گاز، پتروشیمی و فولاد. عضو فهرست بلند سازندگان صنعت نفت.",
-  openGraph: {
+    robots:
+    process.env.SITE_STATE === "live"
+      ? undefined
+      : { index: false, follow: false },
+    openGraph: {
     siteName: "گیتی صنعت بزرگمهر",
     locale: "fa_IR",
     type: "website",

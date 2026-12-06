@@ -4,7 +4,16 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { submitInquiry, type FormState } from "./actions";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
-
+const messageHint = [
+  "برای بررسی دقیق‌تر، در صورت وجود این موارد را بنویسید:",
+  "• نام قطعه و تجهیز مربوطه",
+  "• تعداد موردنیاز و محدوده سایز",
+  "• نقشه، کاتالوگ، عکس یا نمونه قطعه",
+  "• متریال درخواستی یا شرایط کاری قطعه",
+  "• استاندارد، برند یا سازنده تجهیز",
+  "• الزامات بازرسی، آزمون و مدارک همراه کالا",
+  "• محل تحویل و زمان‌بندی مورد انتظار",
+].join("\n");
 function inputClass(error?: string) {
   return `mt-1 w-full rounded border px-3 py-2 focus:outline-none ${
     error
@@ -120,12 +129,13 @@ export default function ContactForm({ partName = "" }: { partName?: string }) {
 
       <label className="block">
         شرح درخواست
-        <textarea
+                <textarea
           name="message"
-          rows={5}
+          rows={9}
+          placeholder={messageHint}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "err-message" : undefined}
-          className={inputClass(errors.message)}
+          className={`${inputClass(errors.message)} leading-7 placeholder:text-gray-400`}
         />
         <FieldError id="err-message" text={errors.message} />
       </label>
