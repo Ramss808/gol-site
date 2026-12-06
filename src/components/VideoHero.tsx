@@ -41,7 +41,7 @@ export default function VideoHero({
         className="absolute inset-x-0 bottom-0 -z-10 hidden h-24 bg-linear-to-t from-black/40 to-transparent md:block"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-[calc(56.25vw+2rem)] md:pb-32 md:pt-36">
+      <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-[calc(56.25vw+2rem)] md:pb-32 md:pt-28">
         {children}
       </div>
     </section>

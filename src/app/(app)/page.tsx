@@ -7,6 +7,8 @@ import WordReveal from "@/components/WordReveal";
 import CategoryGrid from "@/components/CategoryGrid";
 import ClientLogos from "@/components/ClientLogos";
 import ServicesTeaser from "@/components/ServicesTeaser";
+import TrustStrip from "@/components/TrustStrip";
+import WhyUs from "@/components/WhyUs";
 export const dynamic = "force-dynamic";
 
 
@@ -37,11 +39,10 @@ export default async function Home() {
           style={{ animationDelay: "800ms" }}
         >
           <span className="h-2 w-2 rounded-full bg-brand-300" />
-عضو فهرست بلند سازندگان و تامین کنندگان مجاز  نفت و گاز (AVL)
-        </span>
+          عضو فهرست بلند سازندگان و تأمین‌کنندگان مجاز نفت و گاز (AVL)        </span>
 
-        <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl">
-          <WordReveal
+        <h1 className="mt-15 max-w-4xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl">       
+             <WordReveal
             text="ساخت و بازسازی قطعات حساس"
             start={1300}
             step={110}
@@ -82,6 +83,7 @@ export default async function Home() {
           </Link>
         </div>
       </VideoHero>
+      <TrustStrip />
 
      <CategoryGrid />
      <ServicesTeaser />
@@ -168,6 +170,7 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+      <WhyUs />
       <ClientLogos />
       {/* دعوت به استعلام */}
       <section className="px-6 py-24">

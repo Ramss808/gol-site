@@ -21,9 +21,10 @@ export const Inquiries: CollectionConfig = {
     { name: 'email', type: 'text', label: 'ایمیل' },
     { name: 'partName', type: 'text', label: 'قطعه‌ی مورد درخواست' },
     { name: 'message', type: 'textarea', required: true, label: 'شرح درخواست' },
-    {
+        {
       name: 'drawing',
       type: 'upload',
+      // @ts-expect-error payload-types.ts is outdated and does not know this collection yet
       relationTo: 'inquiry-files',
       label: 'فایل پیوست',
     },
