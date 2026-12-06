@@ -4,7 +4,22 @@ import { notFound } from "next/navigation";
 import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
 
 export const dynamic = "force-dynamic";
-
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "parts",
+    where: { slug: { equals: slug } },
+    limit: 1,
+  });
+  const part = docs[0] as PartDoc | undefined;
+  if (!part) return {};
+  return { title: part.name, description: part.summary };
+}
 export default async function PartPage({
   params,
 }: {
