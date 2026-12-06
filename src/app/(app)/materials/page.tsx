@@ -55,7 +55,7 @@ export default function MaterialsPage() {
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-6 md:grid-cols-2">
           {groups.map((group) => (
-            <div key={group.title} className="rounded-lg border bg-white p-6">
+            <div key={group.title} className="rounded-lg border border-brand-300/60 bg-brand-300/25 p-6">
               <h2 className="text-xl font-bold text-brand-900">
                 {group.title}
               </h2>
@@ -71,7 +71,7 @@ export default function MaterialsPage() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-lg bg-gray-50 p-8 text-center">
+        <div className="mt-12 rounded-lg border border-brand-300/60 bg-brand-300/25 p-8 text-center">
           <p className="leading-8 text-gray-700">
             متریال مورد نظر شما در این فهرست نیست؟ نقشه یا مشخصات قطعه را برای
             ما بفرستید تا بررسی کنیم.

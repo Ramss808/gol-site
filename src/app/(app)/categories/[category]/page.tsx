@@ -49,7 +49,7 @@ export default async function CategoryPage({
         {category.items.map((item) => (
           <li
             key={item}
-            className="flex items-center gap-3 rounded border bg-white p-4"
+            className="flex items-center gap-3 rounded-lg border border-brand-300/60 bg-brand-300/25 p-4"
           >
             <span className="text-brand-700">✓</span>
             {item}

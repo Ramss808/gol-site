@@ -104,7 +104,7 @@ export default async function SearchPage({
               <li key={c.slug}>
                 <Link
                   href={`/categories/${c.slug}`}
-                  className="block rounded border p-4 hover:shadow"
+                  className="block rounded-lg border border-brand-300/60 bg-brand-300/25 p-4 transition hover:bg-brand-300/50"
                 >
                   <span className="font-bold text-brand-900">{c.title}</span>
                   <span className="mt-1 block text-sm text-gray-500" dir="ltr">
@@ -125,7 +125,7 @@ export default async function SearchPage({
               <li key={part.slug}>
                 <Link
                   href={`/parts/${part.slug}`}
-                  className="block rounded border p-4 hover:shadow"
+                  className="block rounded-lg border border-brand-300/60 bg-brand-300/25 p-4 transition hover:bg-brand-300/50"
                 >
                   <span className="font-bold text-brand-900">{part.name}</span>
                   <span className="mt-1 block text-sm text-gray-600">
@@ -146,7 +146,7 @@ export default async function SearchPage({
               <li key={machine.id}>
                 <Link
                   href="/machines"
-                  className="block rounded border p-4 hover:shadow"
+                  className="block rounded-lg border border-brand-300/60 bg-brand-300/25 p-4 transition hover:bg-brand-300/50"
                 >
                   <span className="font-bold text-brand-900">
                     {machine.name}

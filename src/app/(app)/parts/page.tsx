@@ -25,7 +25,7 @@ export default async function PartsPage() {
           <Link
             key={c.slug}
             href={`/categories/${c.slug}`}
-            className="rounded-full border border-brand-700/30 px-4 py-1 text-sm text-brand-900 hover:bg-brand-300/20"
+            className="rounded-full border border-brand-300/60 bg-brand-300/25 px-4 py-1.5 text-sm text-brand-900 transition hover:bg-brand-300/60"
           >
             {c.title}
           </Link>

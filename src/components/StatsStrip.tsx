@@ -150,7 +150,7 @@ export default function StatsStrip({ stats }: { stats: readonly Stat[] }) {
           </li>
         ))}
 
-        {/* نشان AVL: بعد از ایستادن شمارنده‌ها آرام ظاهر می‌شود */}
+               {/* نشان فهرست بلند: بعد از ایستادن شمارنده‌ها آرام ظاهر می‌شود */}
         <li
           className={`col-span-2 flex items-center justify-center gap-4 p-3 transition-all duration-[1400ms] ease-out motion-reduce:transition-none lg:col-span-1 ${
             done
@@ -158,30 +158,38 @@ export default function StatsStrip({ stats }: { stats: readonly Stat[] }) {
               : "scale-90 opacity-0 blur-sm"
           }`}
         >
-          <span className="relative flex h-16 w-16 shrink-0 items-center justify-center text-brand-700">
+          <span className="relative flex h-16 w-16 shrink-0 items-center justify-center drop-shadow-[0_3px_6px_rgba(160,115,15,0.35)]">
             <svg
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
               aria-hidden
               className="absolute inset-0 h-full w-full"
             >
-              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <defs>
+                <linearGradient id="avl-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#e6cf7a" />
+                  <stop offset="45%" stopColor="#f0c24a" />
+                  <stop offset="100%" stopColor="#a87a14" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+                fill="url(#avl-gold)"
+                stroke="#8a620c"
+                strokeWidth="0.6"
+                strokeLinejoin="round"
+              />
             </svg>
-            <span className="relative text-sm font-extrabold text-brand-900">
+            <span className="relative text-sm font-extrabold text-[#4a3306]">
               AVL
             </span>
           </span>
-          <span className="text-sm leading-6 text-gray-600">
+          <span className="text-sm leading-6 text-[#6b4a09]">
             عضو فهرست بلند
             <br />
             سازندگان صنعت نفت و گاز
           </span>
         </li>
-      </ul>
+             </ul>
     </section>
   );
 }

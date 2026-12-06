@@ -32,7 +32,7 @@ export default function ServicesPage() {
           {services.map((item, i) => (
             <li
               key={item}
-              className="flex gap-4 rounded-lg border bg-white p-5"
+              className="flex gap-4 rounded-lg border border-brand-300/60 bg-brand-300/25 p-5"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-700 font-bold text-white">
                 {(i + 1).toLocaleString("fa-IR")}
@@ -56,7 +56,7 @@ export default function ServicesPage() {
               {surface.items.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 rounded border bg-white p-4"
+                  className="flex items-center gap-3 rounded-lg border border-brand-300/60 bg-brand-300/25 p-4"
                 >
                   <span className="text-brand-700">✓</span>
                   {item}
@@ -80,7 +80,7 @@ export default function ServicesPage() {
           {technicalBasis.map((item) => (
             <li
               key={item}
-              className="flex gap-3 rounded border bg-white p-4 leading-7"
+              className="flex gap-3 rounded-lg border border-brand-300/60 bg-brand-300/25 p-4 leading-7"
             >
               <span className="text-brand-700">✓</span>
               {item}

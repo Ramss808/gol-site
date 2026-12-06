@@ -37,7 +37,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold text-brand-900">حوزه فعالیت</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {services.map((item) => (
-              <li key={item} className="rounded border bg-white p-4">
+              <li key={item} className="rounded-lg border border-brand-300/60 bg-brand-300/25 p-4">
                 {item}
               </li>
             ))}
@@ -59,7 +59,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold text-brand-900">سوابق همکاری</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {clients.map((name) => (
-              <li key={name} className="rounded border bg-white p-4 text-sm">
+              <li key={name} className="rounded-lg border border-brand-300/60 bg-brand-300/25 p-4 text-sm">
                 {name}
               </li>
             ))}
