@@ -17,8 +17,7 @@ const links = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white shadow">
-      <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 xl:gap-6 xl:px-6 xl:py-4">
-        <Link
+      <nav className="mx-auto flex max-w-[92rem] items-center gap-4 px-4 py-3 xl:gap-6 xl:px-8 xl:py-4">        <Link
           href="/"
           className="flex shrink-0 items-center gap-3 text-base font-bold text-brand-900 sm:text-xl"
         >

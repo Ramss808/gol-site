@@ -58,7 +58,7 @@ export default async function Home() {
 
         <p className="mt-6 max-w-xl text-base leading-8 text-white/90 text-shadow-lg md:text-lg">
           <WordReveal
-            text="طراحی، مهندسی معکوس و ماشینکاری دقیق از فولادهای آلیاژی و سوپرآلیاژها، برای کاهش وابستگی صنایع کشور به واردات."
+            text="از طراحی و مهندسی معکوس تا ماشین‌کاری دقیق؛ ساخت قطعات حساس از فولادهای آلیاژی و سوپرآلیاژها، برای کاهش وابستگی صنایع کشور به واردات."
             start={2400}
             step={45}
           />
