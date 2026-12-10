@@ -1,18 +1,11 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import { getPayloadClient, imageUrl, type ClientDoc } from "@/lib/payload";
+import { clients, imageUrl } from "@/lib/catalog";
 
 export default async function ClientLogos() {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "clients",
-    limit: 100,
-    sort: "order",
-    where: { showOnHome: { equals: true } },
-  });
-  const clients = docs as unknown as ClientDoc[];
+  const visibleClients = clients.filter((client) => client.showOnHome);
 
-  if (clients.length === 0) return null;
+  if (visibleClients.length === 0) return null;
 
   return (
     <section className="border-y bg-white px-6 py-20">
@@ -26,7 +19,7 @@ export default async function ClientLogos() {
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid grid-cols-2 items-center gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">          {clients.map((client) => {
+        <ul className="mt-12 grid grid-cols-2 items-center gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">          {visibleClients.map((client) => {
             const src = imageUrl(client.logo);
             return (
               <li

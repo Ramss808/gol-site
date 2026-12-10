@@ -36,7 +36,8 @@ export async function getPayloadClient() {
   const update = payload.update.bind(payload) as unknown as (
     args: UpdateArgs
   ) => Promise<unknown>;
-  return { find, create, update };
+  const remove = payload.delete.bind(payload) as unknown as (args: { collection: string; id: number | string }) => Promise<unknown>;
+  return { find, create, update, remove };
 }
 
 export type MediaDoc = { url?: string | null; alt?: string | null };

@@ -1,15 +1,9 @@
+import { Suspense } from "react";
 import ContactForm from "./ContactForm";
 
-export const metadata = { title: "تماس با ما" };
+export const metadata = { title: "تماس و استعلام ساخت قطعه", description: "ثبت استعلام ساخت و بازسازی قطعات صنعتی همراه با نقشه و مشخصات فنی.", alternates: { canonical: "/contact" } };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ part?: string }>;
-}) {
-  const { part } = await searchParams;
-  const partName = (part ?? "").slice(0, 150);
-
+export default function ContactPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-3xl font-bold text-brand-900">تماس با ما</h1>
@@ -40,7 +34,7 @@ export default async function ContactPage({
           </p>
         </div>
 
-        <ContactForm partName={partName} />
+        <Suspense fallback={<p>در حال بارگذاری فرم استعلام…</p>}><ContactForm /></Suspense>
       </div>
     </main>
   );

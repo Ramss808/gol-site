@@ -24,12 +24,8 @@ export default function SearchBox({ className = "" }: { className?: string }) {
   // دریافت پیشنهادها، با کمی مکث تا با هر حرف درخواست جدا نرود
   useEffect(() => {
     const q = value.trim();
-    if (q.length < 1) {
-      setItems([]);
-      setOpen(false);
-      return;
-    }
     const id = ++requestId.current;
+    if (!q) return;
     const timer = setTimeout(async () => {
       try {
         const result = await getSuggestions(q);
@@ -38,7 +34,7 @@ export default function SearchBox({ className = "" }: { className?: string }) {
         setActive(-1);
         setOpen(true);
       } catch {
-        // اگر درخواست شکست خورد، فهرست پیشنهاد نشان داده نمی‌شود
+        if (id === requestId.current) setOpen(false);
       }
     }, 150);
     return () => clearTimeout(timer);
@@ -56,7 +52,9 @@ export default function SearchBox({ className = "" }: { className?: string }) {
   }, []);
 
   function go(href: string) {
+    requestId.current++;
     setOpen(false);
+    setItems([]);
     setValue("");
     router.push(href);
   }
@@ -96,7 +94,13 @@ export default function SearchBox({ className = "" }: { className?: string }) {
         type="search"
         name="q"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => {
+          requestId.current++;
+          setOpen(false);
+          setItems([]);
+          setActive(-1);
+          setValue(e.target.value);
+        }}
         onKeyDown={onKeyDown}
         onFocus={() => items.length > 0 && setOpen(true)}
         placeholder="جستجوی قطعه، دستگاه یا خدمات..."

@@ -3,18 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Flame from "@/components/Flame";
 import { getCategory } from "@/lib/categories";
-import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
+import { parts, imageUrl } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return parts.map(({ slug }) => ({ slug }));
+}
 
-async function loadPart(slug: string) {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "parts",
-    where: { slug: { equals: slug } },
-    limit: 1,
-  });
-  return (docs[0] as PartDoc | undefined) ?? null;
+function loadPart(slug: string) {
+  return parts.find((part) => part.slug === slug);
 }
 
 export async function generateMetadata({
@@ -23,9 +19,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const part = await loadPart(slug);
+  const part = loadPart(slug);
   if (!part) return {};
-  return { title: part.name, description: part.summary };
+  return { title: part.name, description: part.summary, alternates: { canonical: `/parts/${part.slug}` } };
 }
 
 export default async function PartPage({
@@ -34,7 +30,7 @@ export default async function PartPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const part = await loadPart(slug);
+  const part = loadPart(slug);
   if (!part) notFound();
 
   const category = part.category ? getCategory(part.category) : undefined;

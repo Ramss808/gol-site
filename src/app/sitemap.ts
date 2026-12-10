@@ -1,19 +1,11 @@
 import type { MetadataRoute } from "next";
 import { productCategories } from "@/lib/categories";
-import { getPayloadClient } from "@/lib/payload";
+import { parts } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "parts",
-    limit: 1000,
-    depth: 0,
-  });
-  const parts = docs as unknown as { slug: string }[];
-
+export default function sitemap(): MetadataRoute.Sitemap {
   const fixed = ["", "/about", "/parts", "/machines", "/contact","/services", "/materials"];
 
   return [
@@ -21,6 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...productCategories.map((c) => ({
       url: `${SITE_URL}/categories/${c.slug}`,
     })),
-    ...parts.map((p) => ({ url: `${SITE_URL}/parts/${p.slug}` })),
+    ...parts.map((p) => ({ url: `${SITE_URL}/parts/${p.slug}`, lastModified: p.updatedAt })),
   ];
 }

@@ -1,15 +1,16 @@
+export const metadata = { alternates: { canonical: "/" } };
 import Image from "next/image";
+import { SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import VideoHero from "@/components/VideoHero";
-import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
+import { parts, imageUrl } from "@/lib/catalog";
 import WordReveal from "@/components/WordReveal";
 import CategoryGrid from "@/components/CategoryGrid";
 import ClientLogos from "@/components/ClientLogos";
 import ServicesTeaser from "@/components/ServicesTeaser";
 import TrustStrip from "@/components/TrustStrip";
 import WhyUs from "@/components/WhyUs";
-export const dynamic = "force-dynamic";
 
 
 const processSteps = [
@@ -22,16 +23,20 @@ const processSteps = [
 ];
 
 export default async function Home() {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "parts",
-    limit: 6,
-    sort: "-createdAt",
-  });
-  const parts = docs as unknown as PartDoc[];
+  const latestParts = parts.slice(0, 6);
 
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "گیتی صنعت بزرگمهر",
+    url: SITE_URL,
+    logo: SITE_URL + "/images/logo.jpg",
+    telephone: "+985135411062",
+    email: "gitisanat.bozorgmehr@gmail.com",
+  };
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       {/* بخش بالای صفحه با ویدیو */}
                   <VideoHero>
         <span
@@ -89,7 +94,7 @@ export default async function Home() {
      <ServicesTeaser />
 
       {/* قطعات */}
-      {parts.length > 0 && (
+      {latestParts.length > 0 && (
         <section className="bg-gray-50 px-6 py-24">
           <div className="mx-auto max-w-6xl">
                         <Reveal>
@@ -100,7 +105,7 @@ export default async function Home() {
               </div>
             </Reveal>
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {parts.map((part) => {
+              {latestParts.map((part) => {
                 const src = imageUrl(part.image);
                 return (
                   <Reveal key={part.slug}>

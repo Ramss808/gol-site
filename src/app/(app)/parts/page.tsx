@@ -1,18 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
+import { parts, imageUrl } from "@/lib/catalog";
 import { productCategories } from "@/lib/categories";
-export const metadata = { title: "قطعات" };
-export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/parts" }, title: "قطعات" };
 
 export default async function PartsPage() {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "parts",
-    limit: 200,
-    sort: "name",
-  });
-  const parts = docs as unknown as PartDoc[];
+  const sortedParts = [...parts].sort((a, b) => a.name.localeCompare(b.name, "fa"));
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
@@ -31,12 +24,12 @@ export default async function PartsPage() {
           </Link>
         ))}
       </div>
-      {parts.length === 0 && (
+      {sortedParts.length === 0 && (
         <p className="mt-10 text-gray-500">هنوز قطعه‌ای ثبت نشده است.</p>
       )}
 
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {parts.map((part) => {
+        {sortedParts.map((part) => {
           const src = imageUrl(part.image);
           return (
             <Link

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 import { services, technicalBasis } from "@/lib/services";
 
-export const metadata = { title: "خدمات و توانمندی‌ها" };
+export const metadata = { alternates: { canonical: "/services" }, title: "خدمات و توانمندی‌ها" };
 
 export default function ServicesPage() {
   const surface = getCategory("coating");

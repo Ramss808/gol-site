@@ -28,7 +28,8 @@ export default function VideoHero({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
+        poster="/images/hero-mobile.jpg"
       >
         <source src="/videos/hero.mp4" type="video/mp4" />
       </video>

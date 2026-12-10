@@ -8,19 +8,15 @@ import SearchBox from "@/components/SearchBox";
 type NavLink = { href: string; label: string };
 
 export default function MobileMenu({ links }: { links: NavLink[] }) {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  // با رفتن به صفحه‌ی دیگر، منو بسته می‌شود
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
 
   // بستن با کلید Escape
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") setOpenPath(null);
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -33,7 +29,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
         aria-label={open ? "بستن منو" : "باز کردن منو"}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpenPath(open ? null : pathname)}
         className="flex h-11 w-11 items-center justify-center rounded border border-gray-300 text-brand-900"
       >
         <svg

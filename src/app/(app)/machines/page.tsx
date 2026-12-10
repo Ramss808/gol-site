@@ -1,17 +1,10 @@
 import Image from "next/image";
-import { getPayloadClient, imageUrl, type MachineDoc } from "@/lib/payload";
+import { machines, imageUrl } from "@/lib/catalog";
 
-export const metadata = { title: "ماشین‌آلات" };
-export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/machines" }, title: "ماشین‌آلات" };
 
 export default async function MachinesPage() {
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "machines",
-    limit: 200,
-    sort: "createdAt",
-  });
-  const machines = docs as unknown as MachineDoc[];
+
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { submitInquiry, type FormState } from "./actions";
+import { useSearchParams } from "next/navigation";
+import type { FormState } from "@/lib/inquiry-types";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const messageHint = [
@@ -31,7 +32,8 @@ function FieldError({ id, text }: { id: string; text?: string }) {
   );
 }
 
-export default function ContactForm({ partName = "" }: { partName?: string }) {
+export default function ContactForm() {
+  const partName = (useSearchParams().get("part") ?? "").slice(0, 150);
   const [result, setResult] = useState<FormState | null>(null);
   const [pending, startTransition] = useTransition();
   const statusRef = useRef<HTMLDivElement>(null);
@@ -63,7 +65,8 @@ export default function ContactForm({ partName = "" }: { partName?: string }) {
     setResult(null);
     startTransition(async () => {
       try {
-        const res = await submitInquiry(formData);
+        const response = await fetch("/api/inquiry", { method: "POST", body: formData });
+        const res: FormState = await response.json();
         setResult(res);
         if (res.ok) form.reset();
       } catch (error) {
@@ -84,7 +87,8 @@ export default function ContactForm({ partName = "" }: { partName?: string }) {
           درخواست برای: <span className="font-bold">{partName}</span>
         </p>
       )}
-      <input type="hidden" name="partName" defaultValue={partName} />
+      <input type="hidden" name="partName" value={partName} />
+      <p className="text-sm text-gray-700">درخواست و پیوست شما به واحد فروش گیتی صنعت بزرگمهر می‌رسد. برای پاسخ با شماره‌ای که وارد می‌کنید تماس می‌گیریم.</p>
 
       <label className="block">
         نام و نام خانوادگی

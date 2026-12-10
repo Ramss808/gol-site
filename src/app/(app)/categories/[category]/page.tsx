@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategory } from "@/lib/categories";
-import { getPayloadClient, imageUrl, type PartDoc } from "@/lib/payload";
+import { getCategory, productCategories } from "@/lib/categories";
+import { parts, imageUrl } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+
+export function generateStaticParams() {
+  return productCategories.map(({ slug }) => ({ category: slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -12,7 +15,9 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
-  return { title: getCategory(category)?.title };
+  const item = getCategory(category);
+  if (!item) return {};
+  return { title: item.title, description: item.items.slice(0, 4).join("، "), alternates: { canonical: `/categories/${item.slug}` } };
 }
 
 export default async function CategoryPage({
@@ -22,16 +27,9 @@ export default async function CategoryPage({
 }) {
   const { category: slug } = await params;
   const category = getCategory(slug);
-  if (!category) notFound();
+  if (!category || !productCategories.some((item) => item.slug === slug)) notFound();
 
-  const payload = await getPayloadClient();
-  const { docs } = await payload.find({
-    collection: "parts",
-    where: { category: { equals: slug } },
-    limit: 100,
-    sort: "name",
-  });
-  const parts = docs as unknown as PartDoc[];
+  const categoryParts = parts.filter((part) => part.category === slug);
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
@@ -57,13 +55,13 @@ export default async function CategoryPage({
         ))}
       </ul>
 
-      {parts.length > 0 && (
+      {categoryParts.length > 0 && (
         <>
           <h2 className="mt-16 text-2xl font-bold text-brand-900">
             نمونه قطعات این دسته
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {parts.map((part) => {
+            {categoryParts.map((part) => {
               const src = imageUrl(part.image);
               return (
                 <Link

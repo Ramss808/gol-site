@@ -1,12 +1,6 @@
-"use server";
-
 import { categories } from "./categories";
-import { getPayloadClient } from "./payload";
+import { searchIndex, normalize } from "./search-index";
 import type { Suggestion } from "./suggestTypes";
-
-function normalize(text: string) {
-  return text.replace(/ي/g, "ی").replace(/ك/g, "ک").trim().toLowerCase();
-}
 
 // امتیاز کمتر یعنی نتیجه بالاتر: ابتدای عنوان، ابتدای یک کلمه، یا هر جای دیگر
 function score(label: string, q: string) {
@@ -22,21 +16,8 @@ export async function getSuggestions(input: string): Promise<Suggestion[]> {
   const q = normalize(String(input ?? "")).slice(0, 60);
   if (q.length < 1) return [];
 
-  const payload = await getPayloadClient();
-  const [parts, machines] = await Promise.all([
-    payload.find({
-      collection: "parts",
-      limit: 20,
-      depth: 0,
-      where: { name: { like: q } },
-    }),
-    payload.find({
-      collection: "machines",
-      limit: 20,
-      depth: 0,
-      where: { name: { like: q } },
-    }),
-  ]);
+  const index = await searchIndex();
+  const { parts, machines } = index ?? { parts: [], machines: [] };
 
   const results: Ranked[] = [];
 
@@ -46,13 +27,13 @@ export async function getSuggestions(input: string): Promise<Suggestion[]> {
       results.push({
         type: "category",
         label: c.title,
-        href: `/categories/${c.slug}`,
+        href: c.slug === "materials" ? "/materials" : c.slug === "coating" ? "/services" : `/categories/${c.slug}`,
         rank: score(c.title, q),
       });
     }
   }
 
-  for (const doc of parts.docs as unknown as { name: string; slug: string }[]) {
+  for (const doc of parts.filter((part) => normalize(part.name).includes(q))) {
     results.push({
       type: "part",
       label: doc.name,
@@ -61,7 +42,7 @@ export async function getSuggestions(input: string): Promise<Suggestion[]> {
     });
   }
 
-  for (const doc of machines.docs as unknown as { name: string }[]) {
+  for (const doc of machines.filter((machine) => normalize(machine.name).includes(q))) {
     results.push({
       type: "machine",
       label: doc.name,

@@ -3,6 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
+import { publishCatalog } from "./lib/publish-catalog";
 import sharp from 'sharp'
 import { Inquiries } from './collections/Inquiries'
 import { InquiryFiles } from './collections/InquiryFiles'
@@ -21,7 +22,13 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Parts, Machines, Inquiries, InquiryFiles, Clients],
+  collections: [Users, ...[Media, Parts, Machines, Clients].map((collection) => ({
+    ...collection,
+    hooks: {
+      afterChange: [async ({ doc }) => { await publishCatalog(); return doc; }],
+      afterDelete: [async ({ doc }) => { await publishCatalog(); return doc; }],
+    },
+  } satisfies import('payload').CollectionConfig)), Inquiries, InquiryFiles],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

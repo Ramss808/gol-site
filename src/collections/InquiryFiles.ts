@@ -10,6 +10,6 @@ export const InquiryFiles: CollectionConfig = {
     update: () => false,
     delete: ({ req }) => Boolean(req.user),
   },
-  upload: true,
+  upload: { staticDir: process.env.GOL_DATA_DIR ? process.env.GOL_DATA_DIR + "/inquiry-files" : "inquiry-files" },
   fields: [],
 }

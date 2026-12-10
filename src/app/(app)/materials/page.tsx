@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 
-export const metadata = { title: "متریال و آلیاژها" };
+export const metadata = { alternates: { canonical: "/materials" }, title: "متریال و آلیاژها" };
 
 const groups = [
   {

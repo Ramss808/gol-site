@@ -1,15 +1,9 @@
-"use server";
+import "server-only";
+import { randomUUID } from "node:crypto";
 
-import { headers } from "next/headers";
 import { getPayloadClient } from "@/lib/payload";
 
-export type FieldName = "name" | "phone" | "email" | "message" | "drawing";
-
-export type FormState = {
-  ok: boolean;
-  message: string;
-  errors?: Partial<Record<FieldName, string>>;
-};
+import type { FieldName, FormState } from "./inquiry-types";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = [
@@ -51,14 +45,12 @@ function field(formData: FormData, name: string, max: number) {
   return String(formData.get(name) ?? "").trim().slice(0, max);
 }
 
-export async function submitInquiry(formData: FormData): Promise<FormState> {
+export async function submitInquiry(formData: FormData, ip: string): Promise<FormState> {
   // کادر مخفی برای شناسایی ربات‌ها
   if (String(formData.get("website") ?? "") !== "") {
     return { ok: true, message: "درخواست شما ارسال شد." };
   }
 
-  const forwarded = (await headers()).get("x-forwarded-for") ?? "";
-  const ip = forwarded.split(",")[0].trim() || "unknown";
   if (isLimited(ip)) {
     return {
       ok: false,
@@ -108,10 +100,10 @@ export async function submitInquiry(formData: FormData): Promise<FormState> {
     };
   }
 
+  let drawingId: number | string | undefined;
   try {
     const payload = await getPayloadClient();
 
-    let drawingId: number | string | undefined;
     if (upload instanceof File && upload.size > 0) {
       const ext = (upload.name.split(".").pop() ?? "").toLowerCase();
       const saved = await payload.create({
@@ -120,14 +112,14 @@ export async function submitInquiry(formData: FormData): Promise<FormState> {
         file: {
           data: Buffer.from(await upload.arrayBuffer()),
           mimetype: upload.type || "application/octet-stream",
-          name: `inquiry-${Date.now()}.${ext}`,
+          name: `inquiry-${randomUUID()}.${ext}`,
           size: upload.size,
         },
       });
       drawingId = saved.id;
     }
 
-    await payload.create({
+    const inquiry = await payload.create({
       collection: "inquiries",
       data: {
         name,
@@ -141,18 +133,42 @@ export async function submitInquiry(formData: FormData): Promise<FormState> {
       },
     });
 
-    // اینجا بعداً اعلان ایتا را وصل می‌کنیم
+    await notifyTeam(inquiry.id);
 
     return {
       ok: true,
       message: "درخواست شما با موفقیت ارسال شد. به‌زودی با شما تماس می‌گیریم.",
     };
   } catch (error) {
+    if (drawingId != null) {
+      const id = drawingId;
+      await getPayloadClient().then((payload) => payload.remove({ collection: "inquiry-files", id })).catch(console.error);
+    }
     console.error("inquiry save failed", error);
     return {
       ok: false,
       message:
         "ثبت درخواست با مشکل روبه‌رو شد. لطفاً دوباره تلاش کنید یا تماس بگیرید.",
     };
+  }
+}
+async function notifyTeam(id: number | string) {
+  const { RESEND_API_KEY, INQUIRY_NOTIFY_FROM, INQUIRY_NOTIFY_TO, CMS_URL } = process.env;
+  if (!RESEND_API_KEY || !INQUIRY_NOTIFY_FROM || !INQUIRY_NOTIFY_TO || !CMS_URL) return;
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: INQUIRY_NOTIFY_FROM,
+        to: [INQUIRY_NOTIFY_TO],
+        subject: "استعلام جدید گیتی صنعت بزرگمهر",
+        text: new URL("/admin/collections/inquiries/" + id, CMS_URL).href,
+      }),
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!response.ok) console.error("Inquiry notification failed:", id, response.status);
+  } catch (error) {
+    console.error("Inquiry notification failed:", id, error);
   }
 }

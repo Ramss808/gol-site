@@ -12,5 +12,5 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
-  upload: true,
+  upload: { mimeTypes: ["image/*"], staticDir: process.env.GOL_DATA_DIR ? process.env.GOL_DATA_DIR + "/media" : "media" },
 }
