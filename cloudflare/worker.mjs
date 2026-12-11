@@ -1,3 +1,4 @@
+import { sendRecovery } from "./recovery-email.mjs";
 import { adminSession, hasAdminSession, sameOrigin } from "./admin-session.mjs";
 
 const kinds = new Set(["parts", "machines", "clients"]);
@@ -147,8 +148,8 @@ const worker = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     try {
-      if (["/api/admin/session", "/api/admin/login", "/api/admin/logout"].includes(pathname)) {
-        return await adminSession(request, env, pathname.split("/").at(-1));
+      if (["/api/admin/session", "/api/admin/login", "/api/admin/logout", "/api/admin/forgot", "/api/admin/reset", "/api/admin/change"].includes(pathname)) {
+        return await adminSession(request, env, pathname.split("/").at(-1), sendRecovery);
       }
       if (pathname.startsWith("/api/manage/")) {
         const tool = env.ADMIN_TOKEN && request.headers.get("authorization") === "Bearer " + env.ADMIN_TOKEN;

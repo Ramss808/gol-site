@@ -172,3 +172,15 @@ textarea { min-height: 78px; resize: vertical; }
   .catalog-row .row-actions { grid-column: 2; }
   .nav-mark { display: none; }
 }
+
+.sidebar .change-password { margin-top: auto; }
+.sidebar .change-password + .logout { margin-top: -1.5rem; }
+#password-dialog { width: min(91%, 29rem); padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+#password-dialog::backdrop { background: #102821a0; }
+#password-dialog form { display: grid; gap: .75rem; }
+#password-dialog p { color: var(--muted); }
+#password-dialog [role="status"]:empty { display: none; }
+@media (max-width: 760px) {
+  .sidebar .change-password { grid-row: 3; margin-top: 0; justify-self: start; }
+  .sidebar .change-password + .logout { margin-top: 0; }
+}

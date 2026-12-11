@@ -340,3 +340,65 @@ document.querySelector("#logout").onclick = async () => {
     login.querySelector("input").focus();
   } catch (error) { status(error.message); }
 };
+
+const passwordDialog = document.querySelector("#password-dialog");
+const recoveryToken = new URLSearchParams(location.hash.slice(1)).get("reset");
+
+function passwordForm(mode) {
+  passwordDialog.replaceChildren();
+  const labels = { forgot: "بازیابی رمز", reset: "انتخاب رمز جدید", change: "تغییر رمز" };
+  const form = element("form", "", passwordDialog);
+  element("h2", labels[mode], form).id = "password-title";
+  if (mode === "forgot") element("p", "لینک بازیابی به ایمیل ثبت‌شدهٔ مدیر ارسال می‌شود.", form);
+  if (mode === "change") {
+    const currentPassword = input(form, "رمز فعلی", "password", "", "password");
+    currentPassword.required = true;
+    currentPassword.autocomplete = "current-password";
+  }
+  if (mode !== "forgot") {
+    for (const [label, name] of [["رمز جدید", "newPassword"], ["تکرار رمز جدید", "confirm"]]) {
+      const field = input(form, label, name, "", "password");
+      field.required = true;
+      field.minLength = 12;
+      field.maxLength = 200;
+      field.autocomplete = "new-password";
+    }
+  }
+  const message = element("p", "", form);
+  message.setAttribute("role", "status");
+  const controls = element("div", "", form);
+  controls.className = "form-actions";
+  const submit = element("button", mode === "forgot" ? "ارسال لینک بازیابی" : "ذخیرهٔ رمز", controls);
+  submit.className = "primary";
+  button(controls, "بستن", () => passwordDialog.close());
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(form));
+    if (values.newPassword !== values.confirm) {
+      message.textContent = "رمز جدید و تکرار آن یکسان نیستند.";
+      return;
+    }
+    submit.disabled = true;
+    try {
+      await session(mode, { password: values.password, newPassword: values.newPassword, token: recoveryToken });
+      if (mode === "forgot") {
+        message.textContent = "لینک بازیابی ارسال شد. پوشهٔ هرزنامه را هم بررسی کنید.";
+        submit.hidden = true;
+        return;
+      }
+      passwordDialog.close();
+      signInAgain();
+      status("رمز تغییر کرد. با رمز تازه وارد شوید.");
+    } catch (error) {
+      message.textContent = error.message;
+    } finally { submit.disabled = false; }
+  });
+  passwordDialog.showModal();
+}
+
+document.querySelector("#forgot-password").onclick = () => passwordForm("forgot");
+document.querySelector("#change-password").onclick = () => passwordForm("change");
+if (recoveryToken) {
+  history.replaceState(null, "", location.pathname + location.search);
+  passwordForm("reset");
+}

@@ -22,6 +22,7 @@
         <input id="password" name="password" autocomplete="current-password" type="password" dir="ltr" spellcheck="false" required>
         <button class="primary">ورود به پنل</button>
       </form>
+      <button id="forgot-password" class="outline" type="button">رمز را فراموش کرده‌ام</button>
     </div>
   </main>
   <section id="panel" class="dashboard" hidden>
@@ -36,6 +37,7 @@
         <button data-kind="clients"><span class="nav-mark" aria-hidden="true">◇</span> مشتریان</button>
         <button data-kind="inquiries"><span class="nav-mark" aria-hidden="true">≡</span> استعلام‌ها</button>
       </nav>
+      <button id="change-password" class="change-password">تغییر رمز</button>
       <button id="logout" class="logout">خروج از پنل</button>
     </aside>
     <main class="workspace">
@@ -62,6 +64,7 @@
       </section>
     </main>
   </section>
+  <dialog id="password-dialog" aria-labelledby="password-title"></dialog>
   <p id="status" role="status" aria-live="polite"></p>
   <script src="/app.js" type="module"></script>
 </body>

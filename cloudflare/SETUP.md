@@ -17,6 +17,7 @@ Copy-Item cloudflare/wrangler.example.jsonc cloudflare/wrangler.local.jsonc
 
 ```powershell
 npx wrangler d1 execute gol-content --remote --file cloudflare/schema.sql --config cloudflare/wrangler.local.jsonc
+npx wrangler d1 execute gol-content --remote --file cloudflare/admin-auth.sql --config cloudflare/wrangler.local.jsonc
 npx wrangler deploy --config cloudflare/wrangler.local.jsonc
 npx wrangler secret put ADMIN_TOKEN --config cloudflare/wrangler.local.jsonc
 npx wrangler secret put ADMIN_PASSWORD --config cloudflare/wrangler.local.jsonc
@@ -42,3 +43,14 @@ node scripts/import-local-catalog.mjs
 در محیط `production` گیت‌هاب و محیط تولید پیجز، `CMS_URL` را روی نشانی واقعی ورکر بگذارید. مقدار `INQUIRY_PROXY_SECRET` در پیجز باید با ورکر یکسان باشد. تنظیمات دامنه و توکن پیجز در [راهنمای پروژه](../README.md) آمده است. پس از ادغام شاخه، گردش‌کار انتشار را بررسی کنید. ساخت موفق، کاتالوگ را به HTML و تصاویر عمومی بهینه تبدیل می‌کند.
 
 در پنل، ذخیره یا حذف کاتالوگ گردش‌کار انتشار را اجرا می‌کند. در صورت خطای گیت‌هاب دکمهٔ «انتشار تغییرات» اجرای مجدد را درخواست می‌کند. پیش از اتصال دامنه، افزودن قطعه با عکس، ساخت صفحه، ثبت استعلام با پیوست و دریافت فایل در پنل را بررسی کنید. پیام‌ها در بخش «استعلام‌ها» می‌رسند و ایمیل خودکار در این مسیر فعال نیست.
+
+
+## فعال‌کردن بازیابی رمز
+
+در سرویس ایمیل کلادفلر، نشانی `gitisanatbozorgmehr@gmail.com` را به مقصدها اضافه کنید و تأییدیهٔ دریافتی را در همان صندوق باز کنید. پس از آماده‌شدن فرستنده، نشانی فرستندهٔ مجاز را در متغیر `RECOVERY_FROM` بگذارید و اتصال زیر را به پیکربندی ورکر اضافه کنید. سپس ورکر را دوباره منتشر کنید.
+
+```json
+"send_email": [{ "name": "RECOVERY_MAIL", "destination_address": "gitisanatbozorgmehr@gmail.com" }]
+```
+
+لینک بازیابی فقط ۱۵ دقیقه معتبر است و پس از مصرف باطل می‌شود. رمزهای تغییر داده‌شده در پنل به صورت هش ذخیره می‌شوند. اگر مالک حساب می‌خواهد با تغییر راز کلادفلر رمز اولیه را دوباره فعال کند، باید مقدار هش ذخیره‌شده را نیز از رکورد مدیریت دیتابیس پاک کند.
