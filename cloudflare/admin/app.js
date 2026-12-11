@@ -1,9 +1,17 @@
 const labels = { parts: "قطعات", machines: "ماشین‌آلات", clients: "مشتریان", inquiries: "استعلام‌ها" };
+const singular = { parts: "قطعه", machines: "ماشین‌آلات", clients: "مشتری" };
 const states = { new: "جدید", review: "در حال بررسی", done: "پاسخ داده شد" };
 const login = document.querySelector("#login");
 const panel = document.querySelector("#panel");
 const editor = document.querySelector("#editor");
 const list = document.querySelector("#list");
+const filter = document.querySelector("#filter");
+const filterLabel = document.querySelector("#filter-label");
+const addRecord = document.querySelector("#add-record");
+const count = document.querySelector("#count");
+const nav = [...document.querySelectorAll("[data-kind]")];
+let catalog = [];
+let view = 0;
 let token = "";
 let current = "parts";
 let page = 0;
@@ -48,9 +56,12 @@ function input(form, label, name, value, type = "text") {
 }
 function catalogEditor(kind, doc = {}) {
   editor.replaceChildren();
+  editor.hidden = false;
   const form = element("form", "", editor);
-  element("h3", doc.id ? "ویرایش" : "افزودن", form);
-  input(form, "نام", "name", doc.name).required = true;
+  form.className = "record-form";
+  element("h3", (doc.id ? "ویرایش " : "افزودن ") + singular[kind], form);
+  const name = input(form, "نام", "name", doc.name);
+  name.required = true;
   if (kind !== "clients") input(form, "توضیح کوتاه", "summary", doc.summary, "textarea").required = true;
   if (kind === "parts") {
     const slug = input(form, "نشانی قطعه", "slug", doc.slug);
@@ -74,8 +85,10 @@ function catalogEditor(kind, doc = {}) {
     }).catch(() => status("فهرست دسته‌ها بارگذاری نشد."));
     input(form, "توضیحات", "description", doc.description, "textarea");
     const rows = element("div", "", form);
+    rows.className = "specs";
     function addSpec(spec = {}) {
       const row = element("div", "", rows);
+      row.className = "spec-row";
       input(row, "عنوان مشخصه", "specLabel", spec.label);
       input(row, "مقدار مشخصه", "specValue", spec.value);
       button(row, "حذف مشخصه", () => row.remove());
@@ -93,8 +106,13 @@ function catalogEditor(kind, doc = {}) {
   photo.accept = "image/jpeg,image/png,image/webp,image/gif";
   input(form, "متن جایگزین عکس", "alt", oldImage?.alt);
   if (oldImage) input(form, "برداشتن عکس فعلی", "removeImage", false, "checkbox");
-  const save = element("button", "ذخیره", form);
-  if (doc.id) button(form, "انصراف", () => catalogEditor(kind));
+  const controls = element("div", "", form);
+  controls.className = "form-actions";
+  const save = element("button", "ذخیره", controls);
+  save.className = "primary";
+  button(controls, "انصراف", closeEditor);
+  name.focus({ preventScroll: true });
+  editor.scrollIntoView({ block: "nearest" });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     save.disabled = true;
@@ -116,26 +134,97 @@ function catalogEditor(kind, doc = {}) {
         image: currentImage ? { url: currentImage.url, alt: data.alt } : null,
       });
       status(result.published ? "ذخیره شد و ساخت نسخهٔ تازه آغاز شد." : "ذخیره شد. برای انتشار دوباره از دکمهٔ انتشار استفاده کنید.");
-      await show(kind);
+      if (current === kind) await show(kind);
     } catch (error) { status(error.message); }
     finally { save.disabled = false; }
   });
 }
-async function show(kind) {
-  current = kind;
-  document.querySelector("#heading").textContent = labels[kind];
+
+function closeEditor() {
   editor.replaceChildren();
+  editor.hidden = true;
+}
+
+function empty(title, detail) {
+  const box = element("div", "", list);
+  box.className = "empty";
+  element("strong", title, box);
+  if (detail) element("p", detail, box);
+}
+
+function normalize(value) {
+  return String(value ?? "").replaceAll("ي", "ی").replaceAll("ك", "ک").trim().toLowerCase();
+}
+
+function renderCatalog() {
+  const kind = current;
+  if (kind === "inquiries") return;
   list.replaceChildren();
-  if (kind === "inquiries") {
-    const { entries, more } = await api("inquiries?page=" + page);
-    if (current !== kind) return;
-    if (!entries.length) element("p", "درخواستی ثبت نشده است.", list);
-    for (const entry of entries) {
-      const card = element("article", "", list);
-      element("h3", [entry.name, entry.company, entry.partName].filter(Boolean).join("، "), card);
-      element("p", [entry.phone, entry.email, entry.createdAt].filter(Boolean).join(" | "), card);
-      element("pre", entry.message, card);
-      if (entry.file) button(card, "دریافت پیوست", async () => {
+  const query = normalize(filter.value);
+  const docs = catalog.filter((doc) => normalize([doc.name, doc.summary, doc.slug].filter(Boolean).join(" ")).includes(query));
+  count.hidden = false;
+  count.textContent = new Intl.NumberFormat("fa-IR").format(docs.length) + " مورد";
+  if (!docs.length) {
+    empty(query ? "نتیجه‌ای پیدا نشد" : "هنوز موردی ثبت نشده است", query ? "عبارت دیگری را امتحان کنید." : "برای شروع، از دکمهٔ افزودن استفاده کنید.");
+  }
+  for (const doc of docs) {
+    const row = element("article", "", list);
+    row.className = "catalog-row";
+    const thumbnail = element("div", "", row);
+    thumbnail.className = "thumbnail";
+    const image = doc.image ?? doc.logo;
+    if (image) {
+      const picture = element("img", "", thumbnail);
+      picture.src = image.url;
+      picture.alt = image.alt ?? "";
+      picture.loading = "lazy";
+    } else thumbnail.textContent = doc.name.charAt(0);
+    const info = element("div", "", row);
+    info.className = "row-info";
+    element("h3", doc.name, info);
+    if (doc.summary) element("p", doc.summary, info);
+    const actions = element("div", "", row);
+    actions.className = "row-actions";
+    button(actions, "ویرایش", () => catalogEditor(kind, doc)).setAttribute("aria-label", "ویرایش " + doc.name);
+    const remove = button(actions, "حذف", async () => {
+      if (!confirm("«" + doc.name + "» حذف شود؟")) return;
+      const result = await api("catalog/" + kind + "/" + doc.id, { method: "DELETE" });
+      status(result.published ? "حذف شد و ساخت نسخهٔ تازه آغاز شد." : "حذف شد. برای انتشار از دکمهٔ انتشار استفاده کنید.");
+      if (current === kind) await show(kind);
+    });
+    remove.className = "danger";
+    remove.setAttribute("aria-label", "حذف " + doc.name);
+  }
+}
+
+function renderInquiries(entries, more) {
+  if (!entries.length) empty("درخواستی ثبت نشده است", "درخواست‌های فرم سایت اینجا نمایش داده می‌شوند.");
+  for (const entry of entries) {
+    const card = element("article", "", list);
+    card.className = "inquiry";
+    const top = element("div", "", card);
+    top.className = "inquiry-header";
+    const info = element("div", "", top);
+    element("h3", [entry.name, entry.company, entry.partName].filter(Boolean).join("، "), info);
+    const contact = element("p", "", info);
+    [entry.phone, entry.email, entry.createdAt].filter(Boolean).forEach((value, i) => {
+      if (i) contact.append(" · ");
+      element("bdi", value, contact);
+    });
+    const controls = element("div", "", top);
+    controls.className = "row-actions";
+    const select = element("select", "", controls);
+    select.setAttribute("aria-label", "وضعیت درخواست " + entry.name);
+    for (const [value, label] of Object.entries(states)) element("option", label, select).value = value;
+    select.value = entry.status;
+    button(controls, "ذخیرهٔ وضعیت", async () => {
+      await post("inquiries/" + entry.id, { status: select.value });
+      status("وضعیت ذخیره شد.");
+    });
+    element("pre", entry.message, card);
+    if (entry.file) {
+      const attachment = element("div", "", card);
+      button(attachment, "دریافت پیوست", async () => {
         const url = URL.createObjectURL(await api("inquiries/" + entry.id + "/file", {}, true));
         const link = element("a");
         link.href = url;
@@ -143,53 +232,74 @@ async function show(kind) {
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
-      const select = element("select", "", element("label", "وضعیت درخواست", card));
-      for (const [value, label] of Object.entries(states)) element("option", label, select).value = value;
-      select.value = entry.status;
-      button(card, "ذخیرهٔ وضعیت", async () => {
-        await post("inquiries/" + entry.id, { status: select.value });
-        status("وضعیت ذخیره شد.");
-      });
     }
-    if (page) button(list, "صفحهٔ قبل", () => { page--; return show(kind); });
-    if (more) button(list, "صفحهٔ بعد", () => { page++; return show(kind); });
-    return;
   }
-  const docs = await api("catalog/" + kind);
-  if (current !== kind) return;
-  catalogEditor(kind);
-  if (!docs.length) element("p", "هنوز موردی ثبت نشده است.", list);
-  for (const doc of docs) {
-    const card = element("article", "", list);
-    element("h3", doc.name, card);
-    const image = doc.image ?? doc.logo;
-    if (image) {
-      const picture = element("img", "", card);
-      picture.src = image.url;
-      picture.alt = image.alt;
-      picture.loading = "lazy";
-    }
-    button(card, "ویرایش", () => { catalogEditor(kind, doc); editor.scrollIntoView(); });
-    button(card, "حذف", async () => {
-      if (!confirm("این مورد حذف شود؟")) return;
-      const result = await api("catalog/" + kind + "/" + doc.id, { method: "DELETE" });
-      status(result.published ? "حذف شد و ساخت نسخهٔ تازه آغاز شد." : "حذف شد. برای انتشار از دکمهٔ انتشار استفاده کنید.");
-      await show(kind);
-    });
+  if (page || more) {
+    const pagination = element("div", "", list);
+    pagination.className = "pagination";
+    if (page) button(pagination, "صفحهٔ قبل", () => { page--; return show("inquiries"); });
+    if (more) button(pagination, "صفحهٔ بعد", () => { page++; return show("inquiries"); });
   }
 }
+
+async function show(kind) {
+  const request = ++view;
+  current = kind;
+  catalog = [];
+  document.querySelector("#heading").textContent = labels[kind];
+  document.querySelector("#section-title").textContent = kind === "inquiries" ? "درخواست‌های استعلام" : "فهرست " + labels[kind];
+  nav.forEach((item) => item.dataset.kind === kind ? item.setAttribute("aria-current", "page") : item.removeAttribute("aria-current"));
+  closeEditor();
+  filter.value = "";
+  filterLabel.hidden = true;
+  addRecord.hidden = true;
+  count.hidden = true;
+  list.replaceChildren();
+  list.setAttribute("aria-busy", "true");
+  empty("در حال بارگذاری…");
+  try {
+    if (kind === "inquiries") {
+      const { entries, more } = await api("inquiries?page=" + page);
+      if (request !== view) return;
+      list.replaceChildren();
+      renderInquiries(entries, more);
+      return;
+    }
+    const docs = await api("catalog/" + kind);
+    if (request !== view) return;
+    catalog = docs;
+    filterLabel.hidden = false;
+    addRecord.hidden = false;
+    addRecord.textContent = "افزودن " + singular[kind];
+    renderCatalog();
+  } catch (error) {
+    if (request !== view) return;
+    list.replaceChildren();
+    empty("بارگذاری انجام نشد", error.message);
+    throw error;
+  } finally {
+    if (request === view) list.setAttribute("aria-busy", "false");
+  }
+}
+
+addRecord.addEventListener("click", () => catalogEditor(current));
+filter.addEventListener("input", renderCatalog);
 login.addEventListener("submit", async (event) => {
   event.preventDefault();
-  token = new FormData(login).get("token");
+  const submit = login.querySelector("button");
+  submit.disabled = true;
+  token = new FormData(login).get("token").trim();
   try {
     await show("parts");
     login.reset();
-    login.hidden = true;
+    document.querySelector("#sign-in").hidden = true;
     panel.hidden = false;
+    document.querySelector("#heading").focus();
     status("");
   } catch (error) { token = ""; status(error.message); }
+  finally { submit.disabled = false; }
 });
-document.querySelectorAll("[data-kind]").forEach((item) => item.addEventListener("click", () => {
+nav.forEach((item) => item.addEventListener("click", () => {
   page = 0;
   show(item.dataset.kind).catch((error) => status(error.message));
 }));
