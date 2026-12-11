@@ -82,7 +82,9 @@ async function requestReset(request, env, sendRecovery, stamp) {
   link.hash = "reset=" + token;
   try {
     await sendRecovery(env, recoveryAddress, link.href);
-  } catch {
+  } catch (error) {
+    const providerCode = String(error?.code ?? error?.message).match(/\bE_[A-Z_]+\b/)?.[0];
+    console.warn("Recovery email rejected", providerCode ?? "unknown provider code");
     await env.DB.prepare("UPDATE admin_auth SET reset_digest=NULL,reset_expires=0 WHERE id=1 AND reset_digest=?").bind(digest).run();
     return reply({ error: "ارسال ایمیل انجام نشد. کمی بعد دوباره امتحان کنید." }, 503);
   }
