@@ -35,7 +35,13 @@ async function copyImage(doc) {
     throw new Error("Unexpected catalog media URL: " + url);
   }
   if (!media.has(url.href)) {
-    const response = await fetch(url);
+    let response = await fetch(url);
+    for (const delay of [5000, 15000, 40000]) {
+      if (response.status !== 404) break;
+      await response.body?.cancel();
+      await new Promise((resume) => setTimeout(resume, delay));
+      response = await fetch(url);
+    }
     const bytes = Buffer.from(await response.arrayBuffer());
     if (!response.ok || !response.headers.get("content-type")?.startsWith("image/") || bytes.length > 25 * 1024 * 1024) {
       throw new Error("Could not export catalog image: " + url);

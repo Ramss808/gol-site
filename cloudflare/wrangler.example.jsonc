@@ -1,0 +1,9 @@
+{
+  "name": "gol-admin",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./admin", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "gol-content", "database_id": "REPLACE_D1_ID" }],
+  "kv_namespaces": [{ "binding": "FILES", "id": "REPLACE_KV_ID" }],
+  "vars": { "CATALOG_REPOSITORY": "Ramss808/gol-site" }
+}

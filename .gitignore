@@ -47,3 +47,6 @@ next-env.d.ts
 /media
 /inquiry-files
 /.public-build/
+/cloudflare/wrangler.local.jsonc
+/.wrangler/
+/cloudflare/.wrangler/
