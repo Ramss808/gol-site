@@ -114,7 +114,7 @@ input:not([type="checkbox"]), textarea, select {
 input[readonly] { background: #eef3f0; }
 input[type="checkbox"] { accent-color: var(--accent); margin: .5rem; }
 textarea { min-height: 78px; resize: vertical; }
-.search { width: min(15rem, 100%); }
+.search { width: 15rem; max-width: 100%; }
 .search input { margin-top: 0; background: #f7faf8; }
 #editor { padding: 1rem 1.25rem; background: #f8fbf9; border-bottom: 1px solid var(--line); }
 .record-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
