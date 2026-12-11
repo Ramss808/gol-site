@@ -19,11 +19,12 @@ Copy-Item cloudflare/wrangler.example.jsonc cloudflare/wrangler.local.jsonc
 npx wrangler d1 execute gol-content --remote --file cloudflare/schema.sql --config cloudflare/wrangler.local.jsonc
 npx wrangler deploy --config cloudflare/wrangler.local.jsonc
 npx wrangler secret put ADMIN_TOKEN --config cloudflare/wrangler.local.jsonc
+npx wrangler secret put ADMIN_PASSWORD --config cloudflare/wrangler.local.jsonc
 npx wrangler secret put INQUIRY_PROXY_SECRET --config cloudflare/wrangler.local.jsonc
 npx wrangler secret put CATALOG_DISPATCH_TOKEN --config cloudflare/wrangler.local.jsonc
 ```
 
-برای کلید مدیر و کلید اتصال فرم دو مقدار تصادفی مستقل و قوی بسازید. کلید مدیر فقط برای کارکنان مجاز است. توکن گیت‌هاب را به همین مخزن با مجوز نوشتن محتوا محدود کنید. پس از ورود، نشانی ریشهٔ ورکر صفحهٔ مدیریت را باز می‌کند. جهت تغییر دسترسی کارکنان، کلید مدیر را عوض کنید.
+برای کلید مدیر و کلید اتصال فرم دو مقدار تصادفی مستقل و قوی بسازید. کلید مدیر برای انتقال داده است. کارکنان پنل با رمز مستقل وارد می‌شوند. توکن گیت‌هاب را به همین مخزن با مجوز نوشتن محتوا محدود کنید. پس از ورود، نشانی ریشهٔ ورکر صفحهٔ مدیریت را باز می‌کند. برای تغییر دسترسی کارکنان، رمز پنل را عوض کنید. با تغییر رمز، نشست‌های قبلی اعتبارشان را از دست می‌دهند.
 
 ## انتقال کاتالوگ فعلی
 

@@ -12,7 +12,6 @@ const count = document.querySelector("#count");
 const nav = [...document.querySelectorAll("[data-kind]")];
 let catalog = [];
 let view = 0;
-let token = "";
 let current = "parts";
 let page = 0;
 
@@ -34,9 +33,8 @@ function button(parent, text, action) {
   return control;
 }
 async function api(path, options = {}, file = false) {
-  const headers = new Headers(options.headers);
-  headers.set("Authorization", "Bearer " + token);
-  const response = await fetch("/api/manage/" + path, { ...options, headers });
+  const response = await fetch("/api/manage/" + path, options);
+  if (response.status === 401) signInAgain();
   if (response.ok && file) return response.blob();
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error ?? result.message ?? "عملیات انجام نشد.");
@@ -284,24 +282,61 @@ async function show(kind) {
 
 addRecord.addEventListener("click", () => catalogEditor(current));
 filter.addEventListener("input", renderCatalog);
+
+const signIn = document.querySelector("#sign-in");
+function signInAgain() {
+  ++view;
+  panel.hidden = true;
+  signIn.hidden = false;
+  closeEditor();
+  catalog = [];
+  list.replaceChildren();
+}
+
+async function session(action, payload) {
+  const options = payload === undefined ? undefined : {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  };
+  const response = await fetch("/api/admin/" + action, options);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error ?? result.message ?? "ورود به پنل انجام نشد.");
+  return result;
+}
+
+async function openPanel() {
+  await show("parts");
+  login.reset();
+  signIn.hidden = true;
+  panel.hidden = false;
+  document.querySelector("#heading").focus();
+  status("");
+}
+
 login.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submit = login.querySelector("button");
   submit.disabled = true;
-  token = new FormData(login).get("token").trim();
   try {
-    await show("parts");
-    login.reset();
-    document.querySelector("#sign-in").hidden = true;
-    panel.hidden = false;
-    document.querySelector("#heading").focus();
-    status("");
-  } catch (error) { token = ""; status(error.message); }
+    await session("login", { password: new FormData(login).get("password") });
+    await openPanel();
+  } catch (error) { status(error.message); }
   finally { submit.disabled = false; }
 });
+session("session").then(({ authenticated }) => {
+  if (authenticated) return openPanel();
+}).catch((error) => status(error.message));
 nav.forEach((item) => item.addEventListener("click", () => {
   page = 0;
   show(item.dataset.kind).catch((error) => status(error.message));
 }));
 document.querySelector("#publish").onclick = () => post("publish", {}).then(() => status("درخواست انتشار به گیت‌هاب فرستاده شد.")).catch((error) => status(error.message));
-document.querySelector("#logout").onclick = () => location.reload();
+document.querySelector("#logout").onclick = async () => {
+  try {
+    await session("logout", {});
+    signInAgain();
+    status("");
+    login.querySelector("input").focus();
+  } catch (error) { status(error.message); }
+};

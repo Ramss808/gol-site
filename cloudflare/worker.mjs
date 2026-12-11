@@ -1,3 +1,5 @@
+import { adminSession, hasAdminSession, sameOrigin } from "./admin-session.mjs";
+
 const kinds = new Set(["parts", "machines", "clients"]);
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const extensions = new Set(["pdf", "jpg", "jpeg", "png", "zip", "dwg", "dxf", "step", "stp"]);
@@ -145,8 +147,13 @@ const worker = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     try {
+      if (["/api/admin/session", "/api/admin/login", "/api/admin/logout"].includes(pathname)) {
+        return await adminSession(request, env, pathname.split("/").at(-1));
+      }
       if (pathname.startsWith("/api/manage/")) {
-        if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== "Bearer " + env.ADMIN_TOKEN) return json({ error: "کلید پنل معتبر نیست." }, 401);
+        const tool = env.ADMIN_TOKEN && request.headers.get("authorization") === "Bearer " + env.ADMIN_TOKEN;
+        if (!tool && !(await hasAdminSession(request, env))) return json({ error: "برای ادامه دوباره وارد پنل شوید." }, 401);
+        if (!tool && request.method !== "GET" && !sameOrigin(request)) return json({ error: "درخواست معتبر نیست." }, 403);
         const [, , , action, kind, id] = pathname.split("/");
         return await manage(request, env, action, kind, id);
       }
