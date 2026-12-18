@@ -1,15 +1,23 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="bg-brand-900 text-white">
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <p className="text-lg font-bold">گیتی صنعت بزرگمهر</p>
-        <p className="mt-2 text-brand-300">
-          مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲
-        </p>
-        <p className="mt-1 text-brand-300">
-          ۰۹۱۵۱۰۲۵۵۴۰ - ۰۹۹۲۷۴۶۴۱۶۴ - ۰۵۱۳۵۴۱۱۰۶۲
-        </p>
-        <p className="mt-1 text-brand-300">gitisanat.bozorgmehr@gmail.com</p>
+    <footer>
+      <div className="foot-inner">
+        <div><strong>گیتی صنعت بزرگمهر</strong>
+          <p>مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲</p>
+          <a dir="ltr" href="mailto:gitisanat.bozorgmehr@gmail.com">gitisanat.bozorgmehr@gmail.com</a>
+        </div>
+        <nav aria-label="دسترسی سریع">
+          <Link href="/parts">قطعات صنعتی</Link><Link href="/services">خدمات ساخت</Link>
+          <Link href="/machines">ماشین‌آلات</Link><Link href="/materials">متریال و آلیاژها</Link>
+          <Link href="/about">درباره ما</Link><Link href="/contact">ارسال نقشه و استعلام</Link>
+        </nav>
+        <div className="phones">
+          <a href="tel:+985135411062">دفتر <bdi dir="ltr">۰۵۱ ۳۵۴۱ ۱۰۶۲</bdi></a>
+          <a href="tel:+989151025540">همراه <bdi dir="ltr">۰۹۱۵ ۱۰۲ ۵۵۴۰</bdi></a>
+          <a href="tel:+989927464164">همراه <bdi dir="ltr">۰۹۹۲ ۷۴۶ ۴۱۶۴</bdi></a>
+        </div>
       </div>
     </footer>
   );

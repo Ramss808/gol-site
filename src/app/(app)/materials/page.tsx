@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 
-export const metadata = { alternates: { canonical: "/materials" }, title: "متریال و آلیاژها" };
+export const metadata = { description: "انتخاب فولادهای آلیاژی، آلیاژهای پایه نیکل و مواد آب‌بندی برای ساخت قطعات صنعتی.", alternates: { canonical: "/materials" }, title: "متریال و آلیاژها" };
 
 const groups = [
   {

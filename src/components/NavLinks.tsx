@@ -14,7 +14,7 @@ export default function NavLinks({ links }: { links: NavLink[] }) {
         const active =
           item.href === "/"
             ? pathname === "/"
-            : pathname === item.href || pathname.startsWith(item.href + "/");
+            : (item.href === "/parts" && pathname.startsWith("/categories/")) || pathname === item.href || pathname.startsWith(item.href + "/");
         return (
           <li key={item.href}>
             <Link
@@ -22,8 +22,8 @@ export default function NavLinks({ links }: { links: NavLink[] }) {
               aria-current={active ? "page" : undefined}
               className={`block rounded-md px-3 py-2 font-medium text-brand-900 transition ${
                 active
-                  ? "bg-brand-300"
-                  : "bg-brand-300/25 hover:bg-brand-300/60"
+                  ? "bg-brand-300/35"
+                  : "hover:bg-brand-300/25"
               }`}
             >
               {item.label}

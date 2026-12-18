@@ -1,3 +1,4 @@
+import { clients as catalogClients } from "@/lib/catalog";
 import { services } from "@/lib/services";
 
 const clients = [
@@ -17,7 +18,7 @@ const clients = [
   "فولاد خراسان",
   "شرکت آلومینای ایران",
 ];
-export const metadata = { alternates: { canonical: "/about" }, title: "درباره ما" };
+export const metadata = { description: "آشنایی با گیتی صنعت بزرگمهر، سوابق همکاری در صنعت نفت، گاز و فولاد و فرایند کنترل کیفیت قطعات.", alternates: { canonical: "/about" }, title: "درباره ما" };
 export default function AboutPage() {
   return (
     <main>
@@ -58,7 +59,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold text-brand-900">سوابق همکاری</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {clients.map((name) => (
+            {(catalogClients.length ? catalogClients.map(client => client.name) : clients).map((name) => (
               <li key={name} className="rounded-lg border border-brand-300/60 bg-brand-300/25 p-4 text-sm">
                 {name}
               </li>

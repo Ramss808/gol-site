@@ -17,6 +17,7 @@ export const metadata: Metadata = {
       ? undefined
       : { index: false, follow: false },
     openGraph: {
+    images: [{ url: "/images/hero-mobile.jpg", alt: "کارگاه گیتی صنعت بزرگمهر" }],
     siteName: "گیتی صنعت بزرگمهر",
     locale: "fa_IR",
     type: "website",
@@ -26,8 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl">
       <body className="flex min-h-screen flex-col">
+        <a className="skip" href="#content">رفتن به محتوای اصلی</a>
         <Header />
-        <div className="flex-1">{children}</div>
+        <div id="content" tabIndex={-1} className="flex-1">{children}</div>
         <Footer />
         <FloatingContact />
       </body>

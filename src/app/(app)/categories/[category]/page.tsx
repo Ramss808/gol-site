@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { category } = await params;
   const item = getCategory(category);
   if (!item) return {};
-  return { title: item.title, description: item.items.slice(0, 4).join("، "), alternates: { canonical: `/categories/${item.slug}` } };
+  return { title: item.title, description: item.description, alternates: { canonical: `/categories/${item.slug}` } };
 }
 
 export default async function CategoryPage({
@@ -39,10 +39,11 @@ export default async function CategoryPage({
       <h1 className="mt-4 text-3xl font-bold text-brand-900">
         {category.title}
       </h1>
-      <p className="mt-1 text-gray-500" dir="ltr">
+      <p className="mt-1 text-right text-gray-500" dir="ltr">
         {category.englishTitle}
       </p>
 
+      <p className="mt-5 max-w-3xl leading-8 text-gray-700">{category.description}</p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {category.items.map((item) => (
           <li
@@ -69,7 +70,7 @@ export default async function CategoryPage({
                   href={`/parts/${part.slug}`}
                   className="overflow-hidden rounded border hover:shadow-lg"
                 >
-                  <div className="relative aspect-[4/3] bg-gray-100">
+                  <div className={src ? "relative aspect-[4/3] bg-gray-100" : "hidden"}>
                     {src && (
                       <Image
                         src={src}
@@ -91,10 +92,10 @@ export default async function CategoryPage({
       )}
 
       <Link
-        href="/contact"
+        href={`/contact?part=${encodeURIComponent(category.title)}`}
         className="mt-12 inline-block rounded bg-brand-700 px-6 py-3 text-white hover:bg-brand-900"
       >
-        درخواست استعلام
+        استعلام این گروه از قطعات ←
       </Link>
     </main>
   );

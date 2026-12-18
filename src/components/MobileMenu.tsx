@@ -23,7 +23,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
   }, [open]);
 
   return (
-    <div className="ms-auto xl:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-label={open ? "بستن منو" : "باز کردن منو"}
@@ -62,13 +62,14 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
           id="mobile-menu"
           className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t bg-white px-6 pb-8 pt-5 shadow-xl"
         >
-          <SearchBox className="mb-4" />
+          <SearchBox className="mb-4" onNavigate={() => setOpenPath(null)} />
 
           <ul>
             {links.map((item) => (
               <li key={item.href} className="border-b last:border-b-0">
                 <Link
                   href={item.href}
+                  onClick={() => setOpenPath(null)}
                   className="block py-4 text-lg text-brand-900"
                 >
                   {item.label}
@@ -78,7 +79,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
           </ul>
 
           <Link
-            href="/contact"
+            href="/contact" onClick={() => setOpenPath(null)}
             className="mt-6 block rounded bg-brand-700 px-6 py-4 text-center font-bold text-white hover:bg-brand-900"
           >
             درخواست استعلام
@@ -88,7 +89,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
             href="tel:09151025540"
             className="mt-3 block rounded border border-brand-700 px-6 py-4 text-center text-brand-700"
           >
-            تماس: ۰۹۱۵۱۰۲۵۵۴۰ - ۰۵۱۳۵۴۱۱۰۶۲
+            تماس با فروش ۰۹۱۵۱۰۲۵۵۴۰
           </a>
         </div>
       )}

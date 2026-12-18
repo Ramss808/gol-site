@@ -6,34 +6,16 @@ export const metadata = { title: "تماس و استعلام ساخت قطعه",
 export default function ContactPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <h1 className="text-3xl font-bold text-brand-900">تماس با ما</h1>
-
-      <div className="mt-10 grid gap-10 md:grid-cols-2">
-        <div className="space-y-4 text-gray-700">
-          <p>
-            <span className="font-bold text-brand-900">نشانی: </span>
-            مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲
-          </p>
-          <p>
-            <span className="font-bold text-brand-900">تلفن: </span>
-            <a href="tel:09151025540" className="hover:underline">
-              ۰۹۱۵۱۰۲۵۵۴۰
-            </a>
-            {" - "}
-            <a href="tel:09927464164" className="hover:underline">
-              ۰۹۹۲۷۴۶۴۱۶۴
-            </a>
-            {" - "}
-            <a href="tel:05135411062" className="hover:underline">
-              ۰۵۱۳۵۴۱۱۰۶۲
-            </a>
-          </p>
-          <p>
-            <span className="font-bold text-brand-900">ایمیل: </span>
-            gitisanat.bozorgmehr@gmail.com
-          </p>
-        </div>
-
+      <h1 className="text-3xl font-bold text-brand-900">تماس و استعلام ساخت قطعه</h1>
+      <div className="inquiry">
+        <aside>
+          <h2>ارتباط با واحد فروش</h2>
+          <a href="tel:+985135411062">دفتر <bdi dir="ltr">۰۵۱ ۳۵۴۱ ۱۰۶۲</bdi></a>
+          <a href="tel:+989151025540">همراه <bdi dir="ltr">۰۹۱۵ ۱۰۲ ۵۵۴۰</bdi></a>
+          <a href="tel:+989927464164">همراه <bdi dir="ltr">۰۹۹۲ ۷۴۶ ۴۱۶۴</bdi></a>
+          <a href="mailto:gitisanat.bozorgmehr@gmail.com" dir="ltr">gitisanat.bozorgmehr@gmail.com</a>
+          <p>مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲</p>
+        </aside>
         <Suspense fallback={<p>در حال بارگذاری فرم استعلام…</p>}><ContactForm /></Suspense>
       </div>
     </main>

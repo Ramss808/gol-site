@@ -4,7 +4,7 @@ import Link from "next/link";
 import { categories } from "@/lib/categories";
 import { use } from "react";
 import { useSearchParams } from "next/navigation";
-import { searchIndex, normalize } from "@/lib/search-index";
+import { searchIndex, normalize, findServices } from "@/lib/search-index";
 
 export default function SearchResults() {
   const q = (useSearchParams().get("q") ?? "").slice(0, 100);
@@ -25,7 +25,8 @@ export default function SearchResults() {
       )
     : [];
 
-  const total = parts.length + machines.length + matchedCategories.length;
+  const services = ready ? findServices(query) : [];
+  const total = services.length + parts.length + machines.length + matchedCategories.length;
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
@@ -34,7 +35,7 @@ export default function SearchResults() {
       <form action="/search" method="get" role="search" className="mt-6">
         <input
           type="search"
-          name="q"
+          name="q" aria-label="جستجو در سایت"
           defaultValue={q}
           placeholder="جستجوی قطعه، دستگاه یا خدمات..."
           className="w-full rounded-full border border-gray-300 px-5 py-3 focus:border-brand-700 focus:outline-none"
@@ -56,7 +57,7 @@ export default function SearchResults() {
             مشخصات آن را برای ما بفرستید.
           </p>
           <Link
-            href="/contact"
+            href={`/contact?part=${encodeURIComponent(q)}`}
             className="mt-4 inline-block rounded bg-brand-700 px-6 py-3 text-white hover:bg-brand-900"
           >
             درخواست استعلام
@@ -79,6 +80,19 @@ export default function SearchResults() {
                     {c.englishTitle}
                   </span>
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {services.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-xl font-bold">خدمات</h2>
+          <ul className="mt-4 space-y-3">
+            {services.map(service => (
+              <li key={service}>
+                <Link href="/services" className="block rounded-lg border p-4 hover:bg-gray-50">{service} ←</Link>
               </li>
             ))}
           </ul>

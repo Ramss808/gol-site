@@ -1,5 +1,5 @@
 import { categories } from "./categories";
-import { searchIndex, normalize } from "./search-index";
+import { searchIndex, normalize, findServices } from "./search-index";
 import type { Suggestion } from "./suggestTypes";
 
 // امتیاز کمتر یعنی نتیجه بالاتر: ابتدای عنوان، ابتدای یک کلمه، یا هر جای دیگر
@@ -33,7 +33,11 @@ export async function getSuggestions(input: string): Promise<Suggestion[]> {
     }
   }
 
-  for (const doc of parts.filter((part) => normalize(part.name).includes(q))) {
+  for (const label of findServices(q)) {
+    results.push({ type: "service", label, href: "/services", rank: score(label, q) });
+  }
+
+  for (const doc of parts.filter((part) => normalize([part.name, part.summary, part.description].join(" ")).includes(q))) {
     results.push({
       type: "part",
       label: doc.name,
@@ -42,7 +46,7 @@ export async function getSuggestions(input: string): Promise<Suggestion[]> {
     });
   }
 
-  for (const doc of machines.filter((machine) => normalize(machine.name).includes(q))) {
+  for (const doc of machines.filter((machine) => normalize([machine.name, machine.summary].join(" ")).includes(q))) {
     results.push({
       type: "machine",
       label: doc.name,

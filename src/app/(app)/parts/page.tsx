@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { parts, imageUrl } from "@/lib/catalog";
-import { productCategories } from "@/lib/categories";
-export const metadata = { alternates: { canonical: "/parts" }, title: "قطعات" };
+import CategoryGrid from "@/components/CategoryGrid";
+export const metadata = { description: "قطعات پمپ، شیرآلات، کوپلینگ، سیستم‌های آب‌بندی، فنر و ساخت سفارشی بر اساس نقشه و نمونه.", alternates: { canonical: "/parts" }, title: "قطعات" };
 
 export default async function PartsPage() {
   const sortedParts = [...parts].sort((a, b) => a.name.localeCompare(b.name, "fa"));
@@ -13,21 +13,9 @@ export default async function PartsPage() {
       <p className="mt-2 text-gray-600">
         نمونه‌ای از قطعاتی که طراحی، ساخت و بازسازی می‌کنیم.
       </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-        {productCategories.map((c) => (
-          <Link
-            key={c.slug}
-            href={`/categories/${c.slug}`}
-            className="rounded-full border border-brand-300/60 bg-brand-300/25 px-4 py-1.5 text-sm text-brand-900 transition hover:bg-brand-300/60"
-          >
-            {c.title}
-          </Link>
-        ))}
-      </div>
-      {sortedParts.length === 0 && (
-        <p className="mt-10 text-gray-500">هنوز قطعه‌ای ثبت نشده است.</p>
-      )}
-
+      <CategoryGrid heading={false} />
+      {sortedParts.length > 0 && <h2 className="mt-12 text-2xl font-bold">نمونه قطعات</h2>}
+      <Link href="/contact" className="mt-8 inline-block rounded-lg bg-brand-700 px-5 py-3 text-white">استعلام ساخت قطعه سفارشی ←</Link>
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {sortedParts.map((part) => {
           const src = imageUrl(part.image);
@@ -37,7 +25,7 @@ export default async function PartsPage() {
               href={`/parts/${part.slug}`}
               className="overflow-hidden rounded border hover:shadow-lg"
             >
-              <div className="relative aspect-[4/3] bg-gray-100">
+              <div className={src ? "relative aspect-[4/3] bg-gray-100" : "hidden"}>
                 {src && (
                   <Image
                     src={src}

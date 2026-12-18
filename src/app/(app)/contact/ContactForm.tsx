@@ -42,7 +42,9 @@ export default function ContactForm() {
   // بعد از هر نتیجه، کادر پیام را به دید کاربر می‌آورد
   useEffect(() => {
     if (result) {
-      statusRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const first = statusRef.current?.closest("form")?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (first) first.focus();
+      else statusRef.current?.scrollIntoView({ block: "nearest" });
     }
   }, [result]);
 
@@ -51,30 +53,38 @@ export default function ContactForm() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    // بررسی سریع حجم فایل پیش از ارسال
+    if (pending) return;
+    const field = (name: string) => String(formData.get(name) ?? "").trim();
+    const invalid: NonNullable<FormState["errors"]> = {};
+    if (field("name").length < 3) invalid.name = "نام و نام خانوادگی را وارد کنید.";
+    if (field("phone").replace(/[^0-9۰-۹٠-٩]/g, "").length < 8)
+      invalid.phone = "شماره تماس را با پیش‌شماره وارد کنید.";
+    if (field("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field("email")))
+      invalid.email = "نشانی ایمیل را بررسی کنید.";
+    if (field("message").length < 10) invalid.message = "شرح درخواست باید حداقل ۱۰ نویسه باشد.";
     const file = formData.get("drawing");
-    if (file instanceof File && file.size > MAX_FILE_BYTES) {
-      setResult({
-        ok: false,
-        message: "لطفاً موارد مشخص‌شده را اصلاح کنید.",
-        errors: { drawing: "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد." },
-      });
+    if (file instanceof File && file.name) {
+      if (file.size > MAX_FILE_BYTES) invalid.drawing = "حداکثر حجم مجاز ۱۰ مگابایت است.";
+      else if (!/\.(pdf|jpe?g|png|zip|dwg|dxf|step|stp)$/i.test(file.name))
+        invalid.drawing = "فرمت فایل مجاز نیست. نقشه، تصویر یا فایل فشرده ارسال کنید.";
+    }
+    if (Object.keys(invalid).length) {
+      setResult({ ok: false, message: "لطفاً موارد مشخص‌شده را اصلاح کنید.", errors: invalid });
       return;
     }
-
     setResult(null);
     startTransition(async () => {
       try {
         const response = await fetch("/api/inquiry", { method: "POST", body: formData });
         const res: FormState = await response.json();
+        if (res.ok && !response.ok) throw new Error("Inquiry failed");
         setResult(res);
         if (res.ok) form.reset();
-      } catch (error) {
-        console.error(error);
+      } catch {
         setResult({
           ok: false,
           message:
-            "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.",
+            "ثبت درخواست تأیید نشد. دوباره تلاش کنید یا با واحد فروش تماس بگیرید.",
         });
       }
     });
@@ -94,7 +104,7 @@ export default function ContactForm() {
         نام و نام خانوادگی
         <input
           type="text"
-          name="name"
+          name="name" autoComplete="name" maxLength={100} required
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "err-name" : undefined}
           className={inputClass(errors.name)}
@@ -103,15 +113,15 @@ export default function ContactForm() {
       </label>
 
       <label className="block">
-        نام شرکت
-        <input type="text" name="company" className={inputClass()} />
+        نام شرکت (اختیاری)
+        <input type="text" name="company" autoComplete="organization" maxLength={150} className={inputClass()} />
       </label>
 
       <label className="block">
         شماره تماس
         <input
           type="tel"
-          name="phone"
+          name="phone" dir="ltr" autoComplete="tel" maxLength={30} required
           aria-invalid={Boolean(errors.phone)}
           aria-describedby={errors.phone ? "err-phone" : undefined}
           className={inputClass(errors.phone)}
@@ -123,7 +133,7 @@ export default function ContactForm() {
         ایمیل (اختیاری)
         <input
           type="email"
-          name="email"
+          name="email" dir="ltr" maxLength={150} autoComplete="email"
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "err-email" : undefined}
           className={inputClass(errors.email)}
@@ -134,9 +144,9 @@ export default function ContactForm() {
       <label className="block">
         شرح درخواست
                 <textarea
-          name="message"
-          rows={9}
-          placeholder={messageHint}
+          name="message" maxLength={3000} required
+          rows={5}
+          placeholder="نام قطعه، تعداد، ابعاد و جنس موردنیاز را بنویسید."
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "err-message" : undefined}
           className={`${inputClass(errors.message)} leading-7 placeholder:text-gray-400`}
@@ -144,6 +154,10 @@ export default function ContactForm() {
         <FieldError id="err-message" text={errors.message} />
       </label>
 
+      <details>
+        <summary>برای بررسی فنی چه اطلاعاتی لازم است؟</summary>
+        <p className="mt-2 whitespace-pre-line text-sm leading-7">{messageHint}</p>
+      </details>
       <label className="block">
         پیوست نقشه یا عکس (اختیاری، حداکثر ۱۰ مگابایت)
         <input
@@ -185,6 +199,7 @@ export default function ContactForm() {
           >
             {result.ok && <span className="ml-2 font-bold">✓</span>}
             {result.message}
+            {!result.ok && !result.errors && <a className="block underline" href="tel:+985135411062">تماس با فروش ۰۵۱۳۵۴۱۱۰۶۲</a>}
           </p>
         )}
       </div>

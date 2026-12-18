@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSuggestions } from "@/lib/suggest";
 import type { Suggestion } from "@/lib/suggestTypes";
 
 const typeLabel: Record<Suggestion["type"], string> = {
   category: "دسته",
+  service: "خدمت",
   part: "قطعه",
   machine: "دستگاه",
 };
 
-export default function SearchBox({ className = "" }: { className?: string }) {
+export default function SearchBox({ className = "", onNavigate }: { className?: string; onNavigate?: () => void }) {
+  const id = useId();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const requestId = useRef(0);
@@ -25,14 +27,14 @@ export default function SearchBox({ className = "" }: { className?: string }) {
   useEffect(() => {
     const q = value.trim();
     const id = ++requestId.current;
-    if (!q) return;
+    if (q.length < 2) return;
     const timer = setTimeout(async () => {
       try {
         const result = await getSuggestions(q);
         if (id !== requestId.current) return; // پاسخ قدیمی را نادیده بگیر
         setItems(result);
         setActive(-1);
-        setOpen(true);
+        setOpen(formRef.current?.contains(document.activeElement) ?? false);
       } catch {
         if (id === requestId.current) setOpen(false);
       }
@@ -56,11 +58,13 @@ export default function SearchBox({ className = "" }: { className?: string }) {
     setOpen(false);
     setItems([]);
     setValue("");
+    onNavigate?.();
     router.push(href);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Escape") {
+      requestId.current++;
       setOpen(false);
       return;
     }
@@ -81,16 +85,19 @@ export default function SearchBox({ className = "" }: { className?: string }) {
   return (
     <form
       ref={formRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
       action="/search"
       method="get"
       role="search"
       className={`relative ${className}`}
     >
-      <label htmlFor="site-search" className="sr-only">
+      <label htmlFor={id} className="sr-only">
         جستجو در سایت
       </label>
       <input
-        id="site-search"
+        id={id}
         type="search"
         name="q"
         value={value}
@@ -106,21 +113,22 @@ export default function SearchBox({ className = "" }: { className?: string }) {
         placeholder="جستجوی قطعه، دستگاه یا خدمات..."
         autoComplete="off"
         role="combobox"
-        aria-expanded={open}
-        aria-controls="search-suggestions"
+        aria-expanded={open && items.length > 0}
+        aria-activedescendant={open && active >= 0 ? `${id}-${active}` : undefined}
+        aria-controls={open && items.length ? `${id}-list` : undefined}
         className="w-full rounded-full border border-gray-300 bg-gray-50 px-5 py-2 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
       />
 
       {open && items.length > 0 && (
         <ul
-          id="search-suggestions"
+          id={`${id}-list`}
           role="listbox"
-          className="absolute z-50 mt-2 w-full overflow-hidden rounded-lg border bg-white shadow-xl"
+          className="absolute z-50 mt-2 w-full max-h-[45dvh] overflow-y-auto rounded-lg border bg-white shadow-xl"
         >
           {items.map((item, i) => (
             <li
               key={item.type + item.href + item.label}
-              role="option"
+              role="option" id={`${id}-${i}`}
               aria-selected={i === active}
             >
               <button

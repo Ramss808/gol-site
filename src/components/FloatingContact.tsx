@@ -54,7 +54,7 @@ export default function FloatingContact() {
   }, [open]);
 
   return (
-    <div ref={ref} className="fixed bottom-5 right-5 z-50">
+    <div ref={ref} className="fixed bottom-5 right-5 z-30 hidden lg:block">
       {open && (
         <div
           id="contact-panel"
@@ -109,7 +109,7 @@ export default function FloatingContact() {
         {!open && (
           <span
             aria-hidden
-            className="absolute inset-0 -z-10 animate-ping rounded-full bg-brand-700/40 motion-reduce:hidden"
+            className="absolute inset-0 -z-10  rounded-full bg-brand-700/40 motion-reduce:hidden"
           />
         )}
         <svg

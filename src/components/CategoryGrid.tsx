@@ -1,61 +1,47 @@
-import Image from "next/image";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import { productCategories } from "@/lib/categories";
-export default function CategoryGrid() {
+
+function Drawing({ slug }: { slug: string }) {
+  const spokes = Array.from({ length: 8 }, (_, i) => i * 45);
   return (
-    <section className="px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <h2 className="text-3xl font-bold text-brand-900">
-            دسته‌بندی محصولات
-          </h2>
-          <p className="mt-2 text-gray-600">
-            برای دیدن اجزای هر دسته و درخواست استعلام، روی آن کلیک کنید.
-          </p>
-        </Reveal>
+    <svg viewBox="-54 -54 108 108" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M-54 0H54M0 -54V54" strokeDasharray="5 3" opacity=".45" />
+      {slug === "pump-parts" && <>
+        <circle r="42" /><circle r="38" /><circle r="12" /><circle r="6" />
+        {spokes.map(a => <path key={a} transform={`rotate(${a})`} d="M12 0Q35 2 27 27Q30 9 10 6Z" />)}
+      </>}
+      {slug === "valves" && <>
+        <path d="M-38 -19L38 19V-19L-38 19ZM-43 -22V22M43 -22V22M0 -9V-34M-23 -34H23M-14 -20H14V-12H-14Z"/>
+        <circle r="10" />
+      </>}
+      {slug === "coupling" && <>
+        <circle r="41"/><circle r="36"/><circle r="21"/><path d="M-4 -14A15 15 0 1 0 4 -14V-18H-4Z"/>
+        {spokes.map(a => <circle key={a} transform={`rotate(${a})`} cy="28" r="4"/>)}
+      </>}
+      {slug === "precision-parts" && <path d="M-44 -9H-27V-16H-7V-27H5V-17H27V-10H44V10H27V17H5V27H-7V16H-27V9H-44ZM-27 -9V9M-7 -16V16M5 -17V17M27 -10V10M-44 -34V-23M44 -34V-23M-44 -30H44M-39 -33L-44 -30L-39 -27M39 -33L44 -30L39 -27"/>}
+      {slug === "sealing" && [0,12,24].map(y => <g key={y} transform={`translate(0 ${y-12})`}>
+        <ellipse rx="39" ry="15"/><ellipse rx="28" ry="10"/>
+      </g>)}
+      {slug === "springs" && Array.from({length:7},(_,i) =>
+        <ellipse key={i} transform={`translate(0 ${i*10-30}) rotate(-12)`} rx="24" ry="9"/>)}
+    </svg>
+  );
+}
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {productCategories.map((c, i) => (
-            <Reveal key={c.slug}>
-              <Link
-                href={`/categories/${c.slug}`}
-                className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-linear-to-br from-brand-700 to-brand-900 text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
-              >
-                {c.image ? (
-                  <Image
-                    src={c.image}
-                    alt={c.title}
-                    fill
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <span
-                    aria-hidden
-                    className="absolute right-4 top-2 select-none text-8xl font-extrabold text-white/10"
-                  >
-                    {(i + 1).toLocaleString("fa-IR")}
-                  </span>
-                )}
-
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"
-                />
-
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-bold leading-7">{c.title}</h3>
-                  <p dir="ltr" className="mt-1 text-right text-xs text-white/60">
-                    {c.englishTitle}
-                  </p>
-                  <span className="mt-3 inline-block text-sm text-brand-300 opacity-0 transition duration-300 group-hover:opacity-100">
-                    مشاهده ←
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+export default function CategoryGrid({ heading = true }: { heading?: boolean }) {
+  return (
+    <section className={heading ? "catalog-wrap" : ""}>
+      {heading && <div className="catalog-title">
+        <h2>گروه‌های قطعات صنعتی</h2><Link href="/parts">همه قطعات ←</Link>
+      </div>}
+      <div className="catalog">
+        {productCategories.map(item => (
+          <Link href={`/categories/${item.slug}`} key={item.slug}>
+            <Drawing slug={item.slug} />
+            <div><strong>{item.title}</strong><small dir="ltr" lang="en">{item.englishTitle}</small></div>
+            <span aria-hidden>←</span>
+          </Link>
+        ))}
       </div>
     </section>
   );

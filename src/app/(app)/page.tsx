@@ -5,7 +5,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import VideoHero from "@/components/VideoHero";
 import { parts, imageUrl } from "@/lib/catalog";
-import WordReveal from "@/components/WordReveal";
+
 import CategoryGrid from "@/components/CategoryGrid";
 import ClientLogos from "@/components/ClientLogos";
 import ServicesTeaser from "@/components/ServicesTeaser";
@@ -31,6 +31,12 @@ export default async function Home() {
     name: "گیتی صنعت بزرگمهر",
     url: SITE_URL,
     logo: SITE_URL + "/images/logo.jpg",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲",
+      addressLocality: "مشهد",
+      addressCountry: "IR",
+    },
     telephone: "+985135411062",
     email: "gitisanat.bozorgmehr@gmail.com",
   };
@@ -38,67 +44,27 @@ export default async function Home() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       {/* بخش بالای صفحه با ویدیو */}
-                  <VideoHero>
-        <span
-          className="animate-word inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white backdrop-blur motion-reduce:animate-none"
-          style={{ animationDelay: "800ms" }}
-        >
-          <span className="h-2 w-2 rounded-full bg-brand-300" />
-          عضو فهرست بلند سازندگان و تأمین‌کنندگان مجاز نفت و گاز (AVL)        </span>
-
-        <h1 className="mt-15 max-w-4xl text-4xl font-extrabold leading-[1.4] text-shadow-lg md:text-6xl">       
-             <WordReveal
-            text="ساخت و بازسازی قطعات حساس"
-            start={1300}
-            step={110}
-          />
-          <span className="mt-2 block text-brand-300">
-            <WordReveal
-              text="صنایع نفت، گاز و پتروشیمی"
-              start={1300 + 5 * 110}
-              step={110}
-            />
-          </span>
-        </h1>
-
-        <p className="mt-6 max-w-xl text-base leading-8 text-white/90 text-shadow-lg md:text-lg">
-          <WordReveal
-            text="از طراحی و مهندسی معکوس تا ماشین‌کاری دقیق؛ ساخت قطعات حساس از فولادهای آلیاژی و سوپرآلیاژها، برای کاهش وابستگی صنایع کشور به واردات."
-            start={2400}
-            step={45}
-          />
-        </p>
-
-        <div
-          className="animate-word mt-10 flex flex-wrap gap-4 motion-reduce:animate-none"
-          style={{ animationDelay: "3400ms" }}
-        >
-          <Link
-            href="/parts"
-            className="group inline-flex items-center gap-3 rounded bg-brand-300 px-8 py-4 font-bold text-brand-900 transition hover:bg-white"
-          >
-            مشاهده قطعات
-            <span className="transition group-hover:-translate-x-1">←</span>
-          </Link>
-          <Link
-            href="/contact"
-            className="rounded border border-white/40 bg-white/10 px-8 py-4 text-white backdrop-blur transition hover:bg-white/20"
-          >
-            درخواست استعلام
-          </Link>
+      <VideoHero>
+        <p className="credential">عضو فهرست بلند سازندگان صنعت نفت و گاز</p>
+        <h1>ساخت و بازسازی قطعات حساس<br /><span>صنایع نفت، گاز و پتروشیمی</span></h1>
+        <p className="intro">از مهندسی معکوس تا ماشین‌کاری دقیق، قطعات صنعتی را بر اساس نقشه، نمونه یا مشخصات فنی شما می‌سازیم.</p>
+        <div className="actions">
+          <Link href="/contact">درخواست استعلام <span aria-hidden>←</span></Link>
+          <Link href="/parts">مشاهده قطعات</Link>
         </div>
       </VideoHero>
       <TrustStrip />
 
-     <CategoryGrid />
-     <ServicesTeaser />
+      <CategoryGrid />
+      <ServicesTeaser />
 
       {/* قطعات */}
       {latestParts.length > 0 && (
         <section className="bg-gray-50 px-6 py-24">
           <div className="mx-auto max-w-6xl">
                         <Reveal>
-              <div className="flex justify-end">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-bold">تازه‌ترین قطعات</h2>
                 <Link href="/parts" className="text-brand-700 hover:underline">
                   همه‌ی قطعات ←
                 </Link>
@@ -113,7 +79,7 @@ export default async function Home() {
                       href={`/parts/${part.slug}`}
                       className="group block overflow-hidden rounded-lg border bg-white transition hover:-translate-y-1 hover:shadow-xl"
                     >
-                      <div className="relative aspect-[4/3] bg-gray-100">
+                      <div className={src ? "relative aspect-[4/3] bg-gray-100" : "hidden"}>
                         {src && (
                           <Image
                             src={src}
@@ -152,7 +118,7 @@ export default async function Home() {
           <Reveal>
             <p className="text-brand-300">پروژه‌ی شاخص</p>
             <h2 className="mt-2 max-w-2xl text-3xl font-bold leading-[1.5]">
-              خط تخصصی اورهال و بازسازی توپی شیر توپی تا سایز ۵۶ اینچ
+              خط تخصصی بازسازی توپی شیرهای صنعتی تا سایز ۵۶ اینچ
             </h2>
             <p className="mt-6 max-w-3xl leading-8 text-brand-300">
               این خط با هدف افزایش عمر مفید تجهیزات و کاهش هزینه‌ی تعمیرات و
@@ -166,7 +132,7 @@ export default async function Home() {
                   className="flex items-center gap-4 rounded border border-white/15 p-4"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-300 font-bold text-brand-900">
-                    {i + 1}
+                    {(i + 1).toLocaleString("fa")}
                   </span>
                   {step}
                 </li>
@@ -181,7 +147,7 @@ export default async function Home() {
       <section className="px-6 py-24">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold text-brand-900">
-            قطعه‌ی مورد نیاز خود را برایمان بفرستید
+            برای ساخت قطعه استعلام بگیرید
           </h2>
           <p className="mt-4 leading-8 text-gray-600">
             نقشه، نمونه یا مشخصات فنی قطعه را ارسال کنید تا کارشناسان ما بررسی
