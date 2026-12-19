@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import VideoHero from "@/components/VideoHero";
-import { parts, imageUrl } from "@/lib/catalog";
+import { getParts, imageUrl } from "@/lib/catalog";
 
 import CategoryGrid from "@/components/CategoryGrid";
 import ClientLogos from "@/components/ClientLogos";
@@ -23,6 +23,7 @@ const processSteps = [
 ];
 
 export default async function Home() {
+  const parts = await getParts();
   const latestParts = parts.slice(0, 6);
 
   const organization = {

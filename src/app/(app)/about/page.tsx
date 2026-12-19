@@ -1,4 +1,4 @@
-import { clients as catalogClients } from "@/lib/catalog";
+import { getClients } from "@/lib/catalog";
 import { services } from "@/lib/services";
 
 const clients = [
@@ -19,7 +19,8 @@ const clients = [
   "شرکت آلومینای ایران",
 ];
 export const metadata = { description: "آشنایی با گیتی صنعت بزرگمهر، سوابق همکاری در صنعت نفت، گاز و فولاد و فرایند کنترل کیفیت قطعات.", alternates: { canonical: "/about" }, title: "درباره ما" };
-export default function AboutPage() {
+export default async function AboutPage() {
+  const catalogClients = await getClients();
   return (
     <main>
       <section className="mx-auto max-w-6xl px-6 py-16">

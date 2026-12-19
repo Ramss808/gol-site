@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategory, productCategories } from "@/lib/categories";
-import { parts, imageUrl } from "@/lib/catalog";
+import { getParts, imageUrl } from "@/lib/catalog";
 
 
 export function generateStaticParams() {
@@ -29,7 +29,7 @@ export default async function CategoryPage({
   const category = getCategory(slug);
   if (!category || !productCategories.some((item) => item.slug === slug)) notFound();
 
-  const categoryParts = parts.filter((part) => part.category === slug);
+  const categoryParts = (await getParts()).filter((part) => part.category === slug);
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">

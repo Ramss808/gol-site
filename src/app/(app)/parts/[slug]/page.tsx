@@ -3,14 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Flame from "@/components/Flame";
 import { getCategory } from "@/lib/categories";
-import { parts, imageUrl } from "@/lib/catalog";
+import { getParts, imageUrl } from "@/lib/catalog";
 
-export function generateStaticParams() {
-  return parts.map(({ slug }) => ({ slug }));
-}
-
-function loadPart(slug: string) {
-  return parts.find((part) => part.slug === slug);
+async function loadPart(slug: string) {
+  return (await getParts()).find((part) => part.slug === slug);
 }
 
 export async function generateMetadata({
@@ -19,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const part = loadPart(slug);
+  const part = await loadPart(slug);
   if (!part) return {};
   return { title: part.name, description: part.summary, alternates: { canonical: `/parts/${part.slug}` } };
 }
@@ -30,7 +26,7 @@ export default async function PartPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const part = loadPart(slug);
+  const part = await loadPart(slug);
   if (!part) notFound();
 
   const category = part.category ? getCategory(part.category) : undefined;

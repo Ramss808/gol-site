@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { productCategories } from "@/lib/categories";
-import { parts } from "@/lib/catalog";
+import { getParts } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const parts = await getParts();
   const fixed = ["", "/about", "/parts", "/machines", "/contact","/services", "/materials"];
 
   return [

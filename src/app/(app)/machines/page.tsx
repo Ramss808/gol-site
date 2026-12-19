@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { machines, imageUrl } from "@/lib/catalog";
+import { getMachines, imageUrl } from "@/lib/catalog";
 
 export const metadata = { description: "توانمندی‌های کارگاه گیتی صنعت بزرگمهر در مشهد برای تراش، فرز، سنگ‌زنی و بازسازی قطعات حساس صنعتی.", alternates: { canonical: "/machines" }, title: "ماشین‌آلات" };
 
 export default async function MachinesPage() {
+  const machines = await getMachines();
 
 
   return (

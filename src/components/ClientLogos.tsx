@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import { clients, imageUrl } from "@/lib/catalog";
+import { getClients, imageUrl } from "@/lib/catalog";
 
 export default async function ClientLogos() {
-  const visibleClients = clients.filter((client) => client.showOnHome);
+  const visibleClients = (await getClients()).filter((client) => client.showOnHome);
 
   if (visibleClients.length === 0) return null;
 

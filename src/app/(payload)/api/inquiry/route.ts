@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import { submitInquiry } from "@/lib/submit-inquiry";
 
 export const runtime = "nodejs";
@@ -10,13 +11,11 @@ export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.startsWith("multipart/form-data;")) {
     return Response.json({ ok: false, message: "قالب درخواست معتبر نیست." }, { status: 415 });
   }
-  const proxySecret = process.env.INQUIRY_PROXY_SECRET;
-  const isProduction = process.env.NODE_ENV === "production";
-  if (isProduction && (!proxySecret || request.headers.get("x-inquiry-proxy-secret") !== proxySecret)) {
+  if (process.env.NODE_ENV === "production" && request.headers.get("origin") !== new URL(SITE_URL).origin) {
     return new Response(null, { status: 403 });
   }
   const form = await request.formData().catch(() => null);
   if (!form) return Response.json({ ok: false, message: "فرم معتبر نیست." }, { status: 400 });
-  const result = await submitInquiry(form, request.headers.get("x-inquiry-client-ip") ?? "local");
+  const result = await submitInquiry(form, request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local");
   return Response.json(result, { headers: { "Cache-Control": "no-store" } });
 }

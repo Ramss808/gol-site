@@ -12,7 +12,7 @@ export function findServices(query: string) {
 
 let index: Promise<SearchIndex | null> | undefined;
 export function searchIndex() {
-  index ??= fetch("/search-index.json").then((response) => {
+  index ??= fetch("/api/catalog-search").then((response) => {
     if (!response.ok) throw new Error("Search index unavailable");
     return response.json() as Promise<SearchIndex>;
   }).catch(() => null);

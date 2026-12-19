@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { parts, imageUrl } from "@/lib/catalog";
+import { getParts, imageUrl } from "@/lib/catalog";
 import CategoryGrid from "@/components/CategoryGrid";
 export const metadata = { description: "قطعات پمپ، شیرآلات، کوپلینگ، سیستم‌های آب‌بندی، فنر و ساخت سفارشی بر اساس نقشه و نمونه.", alternates: { canonical: "/parts" }, title: "قطعات" };
 
 export default async function PartsPage() {
+  const parts = await getParts();
   const sortedParts = [...parts].sort((a, b) => a.name.localeCompare(b.name, "fa"));
 
   return (

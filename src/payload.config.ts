@@ -3,7 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
-import { publishCatalog } from "./lib/publish-catalog";
+import { migrations } from "./migrations";
 import sharp from 'sharp'
 import { Inquiries } from './collections/Inquiries'
 import { InquiryFiles } from './collections/InquiryFiles'
@@ -22,19 +22,29 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, ...[Media, Parts, Machines, Clients].map((collection) => ({
-    ...collection,
-    hooks: {
-      afterChange: [async ({ doc }) => { await publishCatalog(); return doc; }],
-      afterDelete: [async ({ doc }) => { await publishCatalog(); return doc; }],
-    },
-  } satisfies import('payload').CollectionConfig)), Inquiries, InquiryFiles],
+  collections: [Users, Media, Parts, Machines, Clients, Inquiries, InquiryFiles],
+  onInit: async (payload) => {
+    if (process.env.NODE_ENV !== 'production') return;
+
+    const { totalDocs } = await payload.count({ collection: 'users' });
+    if (totalDocs > 0) return;
+
+    const email = process.env.PAYLOAD_ADMIN_EMAIL?.trim();
+    const password = process.env.PAYLOAD_ADMIN_PASSWORD;
+    if (!email || !password || password.length < 14) {
+      throw new Error('Set PAYLOAD_ADMIN_EMAIL and a PAYLOAD_ADMIN_PASSWORD of at least 14 characters for the first startup.');
+    }
+
+    await payload.create({ collection: 'users', data: { email, password } });
+  },
   editor: lexicalEditor(),
+  serverURL: process.env.SITE_ORIGIN?.replace(/\/+$/, ''),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-    db: sqliteAdapter({
+  db: sqliteAdapter({
+    prodMigrations: migrations,
     client: {
       url: process.env.DATABASE_URL || '',
     },
