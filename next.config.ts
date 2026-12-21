@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
+import { lstatSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { withPayload } from "@payloadcms/next/withPayload";
+
+// CloudLinux links the app's dependencies to its external Node.js environment.
+const modulesPath = join(process.cwd(), "node_modules");
+const linkedModules = lstatSync(modulesPath, { throwIfNoEntry: false })?.isSymbolicLink();
 
 const nextConfig: NextConfig = {
   images: {
@@ -9,6 +15,7 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {
+    root: linkedModules ? dirname(process.cwd()) : process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
