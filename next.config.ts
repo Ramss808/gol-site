@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     },
   },
   experimental: {
+    // The shared host exposes more CPUs than the account can spawn workers for.
+    cpus: 1,
     serverActions: {
       bodySizeLimit: "12MB",
     },
