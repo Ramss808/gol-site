@@ -105,8 +105,16 @@ header nav > ul a[aria-current] { color:#14543e; box-shadow:inset 0 -2px var(--l
 .hero video, .hero:before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
 .hero:before { content:""; z-index:-1; background:linear-gradient(270deg,rgba(4,28,25,.97),rgba(4,28,25,.79) 43%,rgba(4,28,25,.16) 90%); }
 .hero-copy { max-width:76rem; margin:auto; padding:clamp(72px,7vw,116px) 2rem; }
-.credential { display:flex; align-items:center; gap:10px; font-size:.93rem; color:#e4f4e3; }
-.credential:before { content:""; width:32px; height:2px; background:var(--lime); }
+.credential {
+  display:inline-flex; align-items:center; gap:14px; max-width:100%; padding:6px 6px 6px 18px;
+  background:#06251feb; border:1px solid #f1d5999c; border-radius:12px; color:#fff3d7;
+  font-size:clamp(1rem,1.45vw,1.25rem); font-weight:900; line-height:1.65;
+}
+.credential bdi {
+  flex:none; padding:4px 12px; border-radius:7px; background:linear-gradient(135deg,#ffedbd,#e1b86b);
+  color:#112f29; font:900 1.1em/1.55 Arial,sans-serif; letter-spacing:.045em;
+}
+.credential:hover { border-color:#ffedbd; }
 .hero h1 { margin:22px 0 16px; font-size:clamp(1.9rem,3.8vw,3.6rem); font-weight:900; line-height:1.55; }
 .hero h1 span { color:var(--lime); }
 .intro { max-width:35rem; line-height:2; color:#edf4ef; font-size:1.125rem; }
@@ -162,8 +170,8 @@ main .bg-brand-300\/25:hover { background:#ecf5e6; }
   .hero { background-position:top center; background-size:100% auto; background-repeat:no-repeat; }
   .hero:before { background:linear-gradient(180deg,transparent 0,#0829221f 14vw,#082922 56vw); }
   .hero-copy { padding:40vw 20px 34px; }
-  .credential { font-size:clamp(11px,3.2vw,14px); gap:8px; }
-  .credential:before { width:20px; }
+  .credential { font-size:clamp(13px,3.55vw,17px); gap:9px; padding:5px 5px 5px 10px; }
+  .credential bdi { padding:4px 8px; }
   .hero h1 { font-size:clamp(18px,5.95vw,36px); margin:14px 0 10px; line-height:1.65; }
   .intro { font-size:15px; line-height:1.95; }
   .actions { margin-top:22px; gap:9px; }

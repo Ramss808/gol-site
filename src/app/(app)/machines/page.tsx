@@ -21,7 +21,7 @@ export default async function MachinesPage() {
           <div className="rounded-xl bg-brand-900 p-7 leading-8 text-white">
             <h2 className="text-xl font-bold text-brand-300">توانمندی‌های کارگاه</h2>
             <ul className="my-4 list-inside list-disc">
-              <li>تراش و فرز سی‌ان‌سی برای ساخت قطعات دقیق</li>
+              <li>تراش و فرز CNC برای ساخت قطعات دقیق</li>
               <li>سنگ‌زنی و لپینگ برای پرداخت سطوح</li>
               <li>بازسازی توپی شیرهای صنعتی تا ۵۶ اینچ</li>
             </ul>

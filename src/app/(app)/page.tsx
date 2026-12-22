@@ -1,3 +1,4 @@
+import Certificates from "@/components/Certificates";
 export const metadata = { alternates: { canonical: "/" } };
 import Image from "next/image";
 import { SITE_URL } from "@/lib/site";
@@ -15,7 +16,7 @@ import WhyUs from "@/components/WhyUs";
 
 const processSteps = [
   "جوشکاری تخصصی",
-  "ماشینکاری دقیق",
+  "ماشین‌کاری دقیق",
   "سنگ‌زنی و لپینگ",
   "آبکاری الکترولس نیکل",
   "کنترل ابعادی",
@@ -46,7 +47,10 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       {/* بخش بالای صفحه با ویدیو */}
       <VideoHero>
-        <p className="credential">عضو فهرست بلند سازندگان صنعت نفت و گاز</p>
+        <Link className="credential" href="/about#avl">
+          <bdi dir="ltr">AVL</bdi>
+          <span>عضو فهرست بلند سازندگان صنعت نفت و گاز</span>
+        </Link>
         <h1>ساخت و بازسازی قطعات حساس<br /><span>صنایع نفت، گاز و پتروشیمی</span></h1>
         <p className="intro">در کارگاه گیتی صنعت بزرگمهر در مشهد، قطعات پمپ و شیرآلات صنعتی را بر اساس نقشه یا نمونه شما می‌سازیم.</p>
         <div className="actions">
@@ -55,6 +59,7 @@ export default async function Home() {
         </div>
       </VideoHero>
       <TrustStrip />
+      <Certificates />
 
       <CategoryGrid />
       <ServicesTeaser />

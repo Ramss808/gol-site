@@ -28,5 +28,5 @@ export function searchIndex() {
 
 export function normalize(text: string) {
   return text.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15))
-    .replace(/[\s\u200c\u064b-\u065fـ-]+/g, "").toLowerCase();
+    .replace(/[\s\u200c\u064b-\u065fـ-]+/g, "").toLowerCase().replace(/سیانسی/g, "cnc");
 }
