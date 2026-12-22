@@ -65,7 +65,7 @@ export default async function Home() {
           <div className="mx-auto max-w-6xl">
                         <Reveal>
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold">تازه‌ترین قطعات</h2>
+                <h2 className="text-xl font-bold">نمونه قطعات</h2>
                 <Link href="/parts" className="text-brand-700 hover:underline">
                   همه‌ی قطعات ←
                 </Link>
@@ -84,6 +84,7 @@ export default async function Home() {
                         {src && (
                           <Image
                             src={src}
+                            sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
                             alt={part.name}
                             fill
                             className="object-cover transition duration-500 group-hover:scale-105"

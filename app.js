@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- cPanel loads this entry point as CommonJS. */
 const { createServer } = require("node:http");
 const next = require("next");
 

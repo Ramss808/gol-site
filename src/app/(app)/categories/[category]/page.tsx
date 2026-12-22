@@ -51,7 +51,12 @@ export default async function CategoryPage({
             className="flex items-center gap-3 rounded-lg border border-brand-300/60 bg-brand-300/25 p-4"
           >
             <span className="text-brand-700">✓</span>
-            {item}
+            <span className="flex-1">{item}</span>
+            <Link
+              href={`/contact?part=${encodeURIComponent(item)}`}
+              className="shrink-0 py-2 font-bold text-brand-700 underline underline-offset-4"
+              aria-label={`استعلام ${item}`}
+            >استعلام</Link>
           </li>
         ))}
       </ul>

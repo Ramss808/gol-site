@@ -3,7 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, isLive } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -14,11 +14,8 @@ export const metadata: Metadata = {
   },
   description:
     "طراحی، ساخت و بازسازی قطعات صنعتی نفت، گاز، پتروشیمی و فولاد. عضو فهرست بلند سازندگان صنعت نفت.",
-    robots:
-    process.env.SITE_STATE === "live"
-      ? undefined
-      : { index: false, follow: false },
-    openGraph: {
+  robots: isLive ? undefined : { index: false, follow: false },
+  openGraph: {
     images: [{ url: "/images/hero-mobile.jpg", alt: "کارگاه گیتی صنعت بزرگمهر" }],
     siteName: "گیتی صنعت بزرگمهر",
     locale: "fa_IR",

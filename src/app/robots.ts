@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, isLive } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.SITE_STATE !== "live") {
+  if (!isLive) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
+    rules: { userAgent: "*", allow: ["/", "/api/media/file/"], disallow: ["/admin", "/api"] },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

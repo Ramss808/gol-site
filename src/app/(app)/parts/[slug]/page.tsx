@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Flame from "@/components/Flame";
 import { getCategory } from "@/lib/categories";
 import { getParts, imageUrl } from "@/lib/catalog";
 
@@ -52,9 +51,9 @@ export default async function PartPage({
         )}
       </nav>
 
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-linear-to-br from-brand-700 to-brand-900">
-          {src ? (
+      <div className={src ? "mt-6 grid gap-10 md:grid-cols-2" : "mt-6 max-w-3xl"}>
+        {src && (
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-900">
             <Image
               src={src}
               alt={part.name}
@@ -62,12 +61,8 @@ export default async function PartPage({
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Flame className="h-2/3 w-auto text-brand-300/30" />
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div>
           <h1 className="text-3xl font-bold leading-snug text-brand-900">
@@ -93,7 +88,7 @@ export default async function PartPage({
                 درخواست استعلام این قطعه
               </Link>
               <a
-                href="tel:05135411062"
+                href="tel:+985135411062"
                 className="rounded border border-brand-700 px-6 py-3 text-brand-700 transition hover:bg-white"
               >
                 تماس: ۰۵۱۳۵۴۱۱۰۶۲

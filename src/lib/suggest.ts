@@ -6,7 +6,7 @@ import type { Suggestion } from "./suggestTypes";
 function score(label: string, q: string) {
   const text = normalize(label);
   if (text.startsWith(q)) return 0;
-  if (text.split(/[\s\-‌()]+/).some((word) => word.startsWith(q))) return 1;
+  if (label.split(/[\s\-‌()]+/).some((word) => normalize(word).startsWith(q))) return 1;
   return 2;
 }
 

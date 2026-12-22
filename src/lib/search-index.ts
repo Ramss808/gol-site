@@ -11,11 +11,17 @@ export function findServices(query: string) {
 }
 
 let index: Promise<SearchIndex | null> | undefined;
+let expires = 0;
 export function searchIndex() {
-  index ??= fetch("/api/catalog-search").then((response) => {
+  if (index && Date.now() < expires) return index;
+  expires = Date.now() + 60_000;
+  index = fetch("/api/catalog-search", { signal: AbortSignal.timeout(8000) }).then((response) => {
     if (!response.ok) throw new Error("Search index unavailable");
     return response.json() as Promise<SearchIndex>;
-  }).catch(() => null);
+  }).catch(() => {
+    index = undefined;
+    return null;
+  });
   return index;
 }
 
