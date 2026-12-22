@@ -9,6 +9,7 @@ const typeLabel: Record<Suggestion["type"], string> = {
   category: "دسته",
   service: "خدمت",
   part: "قطعه",
+  article: "مقاله",
   machine: "دستگاه",
 };
 
@@ -110,7 +111,7 @@ export default function SearchBox({ className = "", onNavigate }: { className?: 
         }}
         onKeyDown={onKeyDown}
         onFocus={() => items.length > 0 && setOpen(true)}
-        placeholder="جستجوی قطعه، دستگاه یا خدمات..."
+        placeholder="جستجوی قطعه، دستگاه، خدمات یا مقاله..."
         autoComplete="off"
         role="combobox"
         aria-expanded={open && items.length > 0}

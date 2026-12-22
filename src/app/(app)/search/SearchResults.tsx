@@ -14,6 +14,7 @@ export default function SearchResults() {
   const index = ready ? use(searchIndex()) : null;
   const matches = (item: { name: string; summary: string; description?: string | null }) =>
     normalize([item.name, item.summary, item.description].join(" ")).includes(query);
+  const articles = index?.articles?.filter(matches).slice(0, 50) ?? [];
   const parts = index?.parts.filter(matches).slice(0, 50) ?? [];
   const machines = index?.machines.filter(matches).slice(0, 50) ?? [];
 
@@ -26,7 +27,7 @@ export default function SearchResults() {
     : [];
 
   const services = ready ? findServices(query) : [];
-  const total = services.length + parts.length + machines.length + matchedCategories.length;
+  const total = articles.length + services.length + parts.length + machines.length + matchedCategories.length;
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
@@ -37,7 +38,7 @@ export default function SearchResults() {
           type="search"
           name="q" aria-label="جستجو در سایت"
           defaultValue={q}
-          placeholder="جستجوی قطعه، دستگاه یا خدمات..."
+          placeholder="جستجوی قطعه، دستگاه، خدمات یا مقاله..."
           className="w-full rounded-full border border-gray-300 px-5 py-3 focus:border-brand-700 focus:outline-none"
         />
       </form>
@@ -96,6 +97,18 @@ export default function SearchResults() {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {articles.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-xl font-bold">مقالات تخصصی</h2>
+          {articles.map(a => (
+            <Link key={a.slug} href={"/articles/" + a.slug} className="mt-4 block rounded-lg border p-4 hover:bg-gray-50">
+              <strong className="text-brand-900">{a.name}</strong>
+              <p className="mt-2 text-sm leading-7">{a.summary}</p>
+            </Link>
+          ))}
         </section>
       )}
 

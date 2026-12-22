@@ -11,6 +11,7 @@ export default function Footer() {
         <nav aria-label="دسترسی سریع">
           <Link href="/parts">قطعات صنعتی</Link><Link href="/services">خدمات ساخت</Link>
           <Link href="/machines">ماشین‌آلات</Link><Link href="/materials">متریال و آلیاژها</Link>
+          <Link href="/articles">مقالات تخصصی</Link>
           <Link href="/about">درباره ما</Link><Link href="/contact">ارسال نقشه و استعلام</Link>
         </nav>
         <div className="phones">

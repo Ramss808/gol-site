@@ -24,7 +24,6 @@ export const Inquiries: CollectionConfig = {
         {
       name: 'drawing',
       type: 'upload',
-      // @ts-expect-error payload-types.ts is outdated and does not know this collection yet
       relationTo: 'inquiry-files',
       label: 'فایل پیوست',
     },

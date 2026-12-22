@@ -1,3 +1,4 @@
+import { Articles } from './collections/Articles'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
@@ -22,7 +23,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Parts, Machines, Clients, Inquiries, InquiryFiles],
+  collections: [Users, Media, Articles, Parts, Machines, Clients, Inquiries, InquiryFiles],
   onInit: async (payload) => {
     if (process.env.NODE_ENV !== 'production') return;
 

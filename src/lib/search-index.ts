@@ -2,6 +2,7 @@ import { services } from "./services";
 import type { MachineDoc, PartDoc } from "./catalog-types";
 
 type SearchIndex = {
+  articles: { name: string; slug: string; description: string; summary: string }[];
   parts: Pick<PartDoc, "id" | "slug" | "name" | "summary" | "description">[];
   machines: Pick<MachineDoc, "id" | "name" | "summary">[];
 };

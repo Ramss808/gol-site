@@ -10,6 +10,7 @@ const links = [
   { href: "/services", label: "خدمات" },
   { href: "/materials", label: "متریال" },
   { href: "/machines", label: "ماشین‌آلات" },
+  { href: "/articles", label: "مقالات" },
   { href: "/about", label: "درباره ما" },
   { href: "/contact", label: "تماس با ما" },
 ];

@@ -55,6 +55,12 @@ export async function getSuggestions(input: string): Promise<Suggestion[]> {
     });
   }
 
+  for (const a of index?.articles ?? []) {
+    if (normalize([a.name, a.summary, a.description].join(" ")).includes(q)) {
+      results.push({ type: "article", label: a.name, href: "/articles/" + a.slug, rank: score(a.name, q) });
+    }
+  }
+
   results.sort((a, b) => a.rank - b.rank);
 
   return results.slice(0, 8).map((r) => ({
