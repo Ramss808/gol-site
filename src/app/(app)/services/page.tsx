@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 import { services, technicalBasis } from "@/lib/services";
 
-export const metadata = { description: "مهندسی معکوس، ماشین‌کاری، پوشش‌دهی و بازسازی قطعات صنعتی بر اساس مشخصات فنی و نقشه.", alternates: { canonical: "/services" }, title: "خدمات و توانمندی‌ها" };
+export const metadata = { description: "مهندسی معکوس، ماشین‌کاری، پوشش‌دهی و بازسازی قطعات صنعتی بر اساس مشخصات فنی و نقشه.", alternates: { canonical: "/services" }, title: "ساخت قطعات صنعتی نفت، گاز و پتروشیمی در مشهد" };
 
 export default function ServicesPage() {
   const surface = getCategory("coating");
@@ -12,7 +12,7 @@ export default function ServicesPage() {
       <section className="bg-brand-900 px-6 py-20 text-white">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-3xl font-bold md:text-4xl">
-            خدمات و توانمندی‌ها
+            خدمات ساخت و بازسازی قطعات صنعتی در مشهد
           </h1>
           <p className="mt-4 max-w-3xl leading-8 text-brand-300">
             حوزه فعالیت مجموعه شامل طراحی مهندسی معکوس، ساخت، ماشین‌کاری،
@@ -21,6 +21,11 @@ export default function ServicesPage() {
             است. دامنه خدمات با توجه به نیاز پروژه، نقشه ساخت، نمونه ارسالی،
             مشخصات فنی و استاندارد مورد درخواست کارفرما تعریف می‌شود.
           </p>
+          <div className="mt-6 flex flex-wrap gap-5 underline underline-offset-4">
+            <Link href="/categories/pump-parts">ساخت قطعات یدکی پمپ</Link>
+            <Link href="/categories/valves">قطعات شیرآلات صنعتی</Link>
+            <Link href="/categories/precision-parts">تراش و فرز CNC در مشهد</Link>
+          </div>
         </div>
       </section>
 

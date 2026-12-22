@@ -12,7 +12,7 @@ export default async function MachinesPage() {
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="text-3xl font-bold text-brand-900">ماشین‌آلات</h1>
       <p className="mt-2 text-gray-600">
-        مجموعه‌ای از ماشین‌آلات پیشرفته برای ساخت و بازسازی قطعات صنعتی.
+        برای <Link href="/categories/precision-parts" className="text-brand-700 underline">استعلام ماشین‌کاری دقیق در مشهد</Link>، نقشه قطعه و تعداد مورد نیاز را ارسال کنید.
       </p>
 
       {machines.length === 0 && (

@@ -48,7 +48,7 @@ export default async function Home() {
       <VideoHero>
         <p className="credential">عضو فهرست بلند سازندگان صنعت نفت و گاز</p>
         <h1>ساخت و بازسازی قطعات حساس<br /><span>صنایع نفت، گاز و پتروشیمی</span></h1>
-        <p className="intro">از مهندسی معکوس تا ماشین‌کاری دقیق، قطعات صنعتی را بر اساس نقشه، نمونه یا مشخصات فنی شما می‌سازیم.</p>
+        <p className="intro">در کارگاه گیتی صنعت بزرگمهر در مشهد، قطعات پمپ و شیرآلات صنعتی را بر اساس نقشه یا نمونه شما می‌سازیم.</p>
         <div className="actions">
           <Link href="/contact">درخواست استعلام <span aria-hidden>←</span></Link>
           <Link href="/parts">مشاهده قطعات</Link>
@@ -140,6 +140,11 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
+            {parts.some((part) => part.slug === "ball-valve-ball") && (
+              <Link className="mt-6 inline-block text-brand-300 underline underline-offset-4" href="/parts/ball-valve-ball">
+                راهنمای استعلام بازسازی توپی بال ولو ←
+              </Link>
+            )}
           </Reveal>
         </div>
       </section>

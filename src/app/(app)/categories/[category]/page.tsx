@@ -1,3 +1,5 @@
+import CatalogTrail from "@/components/CatalogTrail";
+import OrderGuide from "@/components/OrderGuide";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,9 +35,7 @@ export default async function CategoryPage({
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <Link href="/parts" className="text-brand-700 hover:underline">
-        ← همه‌ی قطعات
-      </Link>
+      <CatalogTrail steps={[{ name: category.title, href: "/categories/" + slug }]} />
       <h1 className="mt-4 text-3xl font-bold text-brand-900">
         {category.title}
       </h1>
@@ -60,6 +60,8 @@ export default async function CategoryPage({
           </li>
         ))}
       </ul>
+
+      <OrderGuide topic={slug} name={category.title} />
 
       {categoryParts.length > 0 && (
         <>
@@ -96,12 +98,12 @@ export default async function CategoryPage({
         </>
       )}
 
-      <Link
+      {categoryParts.length > 0 || !["pump-parts", "precision-parts"].includes(slug) ? <Link
         href={`/contact?part=${encodeURIComponent(category.title)}`}
         className="mt-12 inline-block rounded bg-brand-700 px-6 py-3 text-white hover:bg-brand-900"
       >
         استعلام این گروه از قطعات ←
-      </Link>
+      </Link> : null}
     </main>
   );
 }

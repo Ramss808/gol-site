@@ -1,3 +1,5 @@
+import CatalogTrail from "@/components/CatalogTrail";
+import OrderGuide from "@/components/OrderGuide";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,22 +36,10 @@ export default async function PartPage({
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12 md:py-16">
-      <nav aria-label="مسیر صفحه" className="text-sm text-gray-500">
-        <Link href="/parts" className="hover:text-brand-700">
-          قطعات
-        </Link>
-        {category && (
-          <>
-            <span className="mx-2">/</span>
-            <Link
-              href={`/categories/${category.slug}`}
-              className="hover:text-brand-700"
-            >
-              {category.title}
-            </Link>
-          </>
-        )}
-      </nav>
+      <CatalogTrail steps={[
+        ...(category ? [{ name: category.title, href: "/categories/" + category.slug }] : []),
+        { name: part.name, href: "/parts/" + part.slug },
+      ]} />
 
       <div className={src ? "mt-6 grid gap-10 md:grid-cols-2" : "mt-6 max-w-3xl"}>
         {src && (
@@ -97,6 +87,8 @@ export default async function PartPage({
           </div>
         </div>
       </div>
+
+      <OrderGuide topic={part.slug} name={part.name} />
 
       {part.specs && part.specs.length > 0 && (
         <section className="mt-12">
