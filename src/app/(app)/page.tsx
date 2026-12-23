@@ -52,7 +52,7 @@ export default async function Home() {
           <span>عضو فهرست بلند سازندگان صنعت نفت و گاز</span>
         </Link>
         <h1>ساخت و بازسازی قطعات حساس<br /><span>صنایع نفت، گاز و پتروشیمی</span></h1>
-        <p className="intro">در کارگاه گیتی صنعت بزرگمهر در مشهد، قطعات پمپ و شیرآلات صنعتی را بر اساس نقشه یا نمونه شما می‌سازیم.</p>
+        <p className="intro">در شرکت گیتی صنعت بزرگمهر در مشهد، قطعات پمپ و شیرآلات صنعتی را بر اساس نقشه یا نمونه شما می‌سازیم.</p>
         <div className="actions">
           <Link href="/contact">درخواست استعلام <span aria-hidden>←</span></Link>
           <Link href="/parts">مشاهده قطعات</Link>
