@@ -1,13 +1,19 @@
 import type { NextConfig } from "next";
-import { lstatSync } from "node:fs";
+import { existsSync, lstatSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { withPayload } from "@payloadcms/next/withPayload";
 
 // CloudLinux links the app's dependencies to its external Node.js environment.
 const modulesPath = join(process.cwd(), "node_modules");
 const linkedModules = lstatSync(modulesPath, { throwIfNoEntry: false })?.isSymbolicLink();
+// The cPanel build selects the inactive slot. Runtime follows the last successful build.
+const alternate = process.env.GOL_BUILD_SLOT
+  ? process.env.GOL_BUILD_SLOT === "alternate"
+  : process.env.NODE_ENV === "production" && existsSync(".gol-alternate");
 
 const nextConfig: NextConfig = {
+  distDir: alternate ? ".next-alt" : ".next",
+  typescript: { tsconfigPath: alternate ? "tsconfig.alternate.json" : "tsconfig.json" },
   images: {
     localPatterns: [
       { pathname: "/images/**" },

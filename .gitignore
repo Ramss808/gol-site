@@ -15,6 +15,10 @@
 
 # next.js
 /.next/
+/.next-alt/
+/.gol-alternate
+/.gol-build.lock
+/tmp/restart.txt
 /out/
 
 # production
