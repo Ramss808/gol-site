@@ -1,3 +1,4 @@
+import { companyAddress } from "@/lib/address";
 import Link from "next/link";
 
 export default function Footer() {
@@ -5,7 +6,7 @@ export default function Footer() {
     <footer>
       <div className="foot-inner">
         <div><strong>گیتی صنعت بزرگمهر</strong>
-          <p>مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲</p>
+          <p>{companyAddress}</p>
           <a dir="ltr" href="mailto:gitisanat.bozorgmehr@gmail.com">gitisanat.bozorgmehr@gmail.com</a>
         </div>
         <nav aria-label="دسترسی سریع">

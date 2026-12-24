@@ -19,8 +19,8 @@ const cards: Card[] = [
   },
   {
     href: "/services#surface",
-    title: "عملیات سطحی و پوشش‌دهی",
-    text: "الکترولس نیکل (ENP)، تنگستن کارباید، لپینگ و سنگ‌زنی دقیق.",
+    title: "سنگ‌زنی و لپینگ",
+    text: "پرداخت دقیق سطوح تماس و آب‌بندی قطعات صنعتی.",
     image: undefined, // "/images/teaser/coating.jpg"
   },
 ];
@@ -34,7 +34,7 @@ export default function ServicesTeaser() {
             فراتر از ساخت قطعه
           </h2>
           <p className="mt-2 text-gray-600">
-            از انتخاب متریال تا پوشش‌دهی و کنترل نهایی، کنار شما هستیم.
+            از انتخاب متریال تا ماشین‌کاری و کنترل نهایی، کنار شما هستیم.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-3">

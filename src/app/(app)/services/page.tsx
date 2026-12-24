@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 import { services, technicalBasis } from "@/lib/services";
 
-export const metadata = { description: "مهندسی معکوس، ماشین‌کاری، پوشش‌دهی و بازسازی قطعات صنعتی بر اساس مشخصات فنی و نقشه.", alternates: { canonical: "/services" }, title: "ساخت قطعات صنعتی نفت، گاز و پتروشیمی در مشهد" };
+export const metadata = { description: "مهندسی معکوس، ماشین‌کاری، سنگ‌زنی و بازسازی قطعات صنعتی بر اساس مشخصات فنی و نقشه.", alternates: { canonical: "/services" }, title: "ساخت قطعات صنعتی نفت، گاز و پتروشیمی در مشهد" };
 
 export default function ServicesPage() {
   const surface = getCategory("coating");

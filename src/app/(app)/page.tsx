@@ -1,3 +1,4 @@
+import { streetAddress } from "@/lib/address";
 import Certificates from "@/components/Certificates";
 export const metadata = { alternates: { canonical: "/" } };
 import Image from "next/image";
@@ -18,7 +19,6 @@ const processSteps = [
   "جوشکاری تخصصی",
   "ماشین‌کاری دقیق",
   "سنگ‌زنی و لپینگ",
-  "آبکاری الکترولس نیکل",
   "کنترل ابعادی",
   "کنترل کیفیت نهایی",
 ];
@@ -35,7 +35,7 @@ export default async function Home() {
     logo: SITE_URL + "/images/logo.jpg",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲",
+      streetAddress,
       addressLocality: "مشهد",
       addressCountry: "IR",
     },

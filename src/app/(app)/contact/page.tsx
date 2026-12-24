@@ -1,3 +1,4 @@
+import { companyAddress } from "@/lib/address";
 import { Suspense } from "react";
 import ContactForm from "./ContactForm";
 
@@ -14,7 +15,7 @@ export default function ContactPage() {
           <a href="tel:+989151025540">همراه <bdi dir="ltr">۰۹۱۵ ۱۰۲ ۵۵۴۰</bdi></a>
           <a href="tel:+989927464164">همراه <bdi dir="ltr">۰۹۹۲ ۷۴۶ ۴۱۶۴</bdi></a>
           <a href="mailto:gitisanat.bozorgmehr@gmail.com" dir="ltr">gitisanat.bozorgmehr@gmail.com</a>
-          <p>مشهد، شهرک صنعتی توس، فاز ۳، کارگاهی ۳۱۲</p>
+          <p>{companyAddress}</p>
         </aside>
         <Suspense fallback={<p>در حال بارگذاری فرم استعلام…</p>}><ContactForm /></Suspense>
       </div>
