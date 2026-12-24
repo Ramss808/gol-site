@@ -1,0 +1,69 @@
+name: Build cPanel
+on:
+  push:
+    branches: [codex/parspack-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cpanel-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/codex/parspack-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --include=dev
+      - name: Build and seal both cPanel slots
+        env:
+          SITE_ORIGIN: https://gitisanatbozorgmehr.ir
+          NEXT_TELEMETRY_DISABLED: '1'
+          DATABASE_URL: file:/tmp/gol-ci.db
+        run: |
+          set -eu
+          export PAYLOAD_SECRET="$(openssl rand -hex 32)"
+          for slot in alternate default; do
+            dir=.next
+            if [ "$slot" = alternate ]; then dir=.next-alt; fi
+            GOL_BUILD_SLOT="$slot" npm run build
+            test -s "$dir/BUILD_ID"
+            tar -C "$dir" --exclude=./cache --exclude=./trace --exclude=./dev -czf "$RUNNER_TEMP/$slot.tar.gz" .
+            node scripts/cpanel-package.mjs pack "$RUNNER_TEMP/$slot.tar.gz" "$GITHUB_SHA:$slot"
+            mv "$dir" "$RUNNER_TEMP/built-$slot"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-builds
+          path: ${{ runner.temp }}/*.tar.gz.enc
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  publish:
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sealed-builds
+      - name: Publish encrypted archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          test -s alternate.tar.gz.enc
+          test -s default.tar.gz.enc
+          tag="cpanel-$GITHUB_SHA"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --prerelease --target "$GITHUB_SHA" --title "cPanel ${GITHUB_SHA:0:8}" --notes "Encrypted production builds" alternate.tar.gz.enc default.tar.gz.enc
+          fi
