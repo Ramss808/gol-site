@@ -85,7 +85,7 @@ export default function Certificates() {
           className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-5 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {credentials.map(({ id, title, description, reference }) => (
             <a key={id} href={`/images/${id}.jpg`} target="_blank" rel="noopener"
-              className="group flex min-w-0 shrink-0 basis-full snap-start snap-always flex-col rounded-2xl border border-[#d3e3d9] bg-white p-3 transition hover:border-brand-700 hover:shadow-md sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
+              className="group relative flex min-w-0 shrink-0 basis-full snap-start snap-always flex-col rounded-2xl border border-[#d3e3d9] bg-white p-3 transition hover:border-brand-700 hover:shadow-md sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
               <div className="relative h-48 rounded-xl bg-[#f6f8f6]">
                 <Image src={`/images/${id}.jpg`} fill alt="" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 350px"
                   className="object-contain p-3 drop-shadow-md motion-safe:transition-transform motion-safe:group-hover:scale-105" />
@@ -100,7 +100,7 @@ export default function Certificates() {
             </a>
           ))}
         </div>
-        <div aria-hidden="true" className="relative h-1 overflow-hidden rounded-full bg-[#d6e5dc]">
+        <div aria-hidden="true" className="relative mx-auto h-1 w-full max-w-48 overflow-hidden rounded-full bg-[#d6e5dc]">
           <div className="absolute h-full rounded-full bg-[#14614b] motion-safe:transition-all"
             style={{ right: `${100 * range.first / credentials.length}%`, width: `${100 * (range.last - range.first) / credentials.length}%` }} />
         </div>
