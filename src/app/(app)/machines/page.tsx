@@ -40,6 +40,7 @@ export default async function MachinesPage() {
                   <Image
                     src={src}
                     alt={machine.name}
+                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 90vw"
                     fill
                     className="object-cover"
                   />

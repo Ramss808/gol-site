@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import { SITE_URL, isLive } from "@/lib/site";
-export const dynamic = "force-dynamic";
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

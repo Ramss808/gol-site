@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { Articles } from './collections/Articles'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -15,6 +16,21 @@ import { Machines } from './collections/Machines'
 import { Clients } from './collections/Clients'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+function refreshPublicContent() {
+  // Seed scripts outside Next do not have a request cache.
+  try {
+    revalidateTag("public-catalog", { expire: 0 });
+  } catch (error) {
+    console.warn("Public catalog will refresh on expiry", error instanceof Error ? error.message : error);
+  }
+}
+
+for (const collection of [Media, Articles, Parts, Machines, Clients]) {
+  collection.hooks ??= {};
+  (collection.hooks.afterChange ??= []).push(refreshPublicContent);
+  (collection.hooks.afterDelete ??= []).push(refreshPublicContent);
+}
 
 export default buildConfig({
   admin: {

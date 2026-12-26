@@ -5,6 +5,7 @@ type FindArgs = {
   collection: string;
   where?: Record<string, unknown>;
   limit?: number;
+  select?: Record<string, boolean>;
   sort?: string;
   depth?: number;
 };

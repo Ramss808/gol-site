@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import VideoHero from "@/components/VideoHero";
-import { getParts, imageUrl } from "@/lib/catalog";
+import { getHomeParts, hasBallValve, imageUrl } from "@/lib/catalog";
 
 import CategoryGrid from "@/components/CategoryGrid";
 import ClientLogos from "@/components/ClientLogos";
@@ -24,8 +24,7 @@ const processSteps = [
 ];
 
 export default async function Home() {
-  const parts = await getParts();
-  const latestParts = parts.slice(0, 6);
+  const [latestParts, valve] = await Promise.all([getHomeParts(), hasBallValve()]);
 
   const organization = {
     "@context": "https://schema.org",
@@ -145,7 +144,7 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-            {parts.some((part) => part.slug === "ball-valve-ball") && (
+            {valve && (
               <Link className="mt-6 inline-block text-brand-300 underline underline-offset-4" href="/parts/ball-valve-ball">
                 راهنمای استعلام بازسازی توپی بال ولو ←
               </Link>

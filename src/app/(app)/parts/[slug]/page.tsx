@@ -4,11 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategory } from "@/lib/categories";
-import { getParts, imageUrl } from "@/lib/catalog";
+import { getPart as loadPart, imageUrl } from "@/lib/catalog";
 
-async function loadPart(slug: string) {
-  return (await getParts()).find((part) => part.slug === slug);
-}
+
 
 export async function generateMetadata({
   params,
