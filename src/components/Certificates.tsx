@@ -22,8 +22,6 @@ const credentials: { id: string; title: string; description: string; reference?:
   { id: "training-13", title: "طراحی آزمایش (DOE)", description: "بررسی اثر متغیرهای فرایند بر کیفیت محصول" },
 ];
 
-const number = new Intl.NumberFormat("fa-IR");
-
 export default function Certificates() {
   const track = useRef<HTMLDivElement>(null);
   const [range, setRange] = useState({ first: 0, last: 1 });
@@ -62,11 +60,6 @@ export default function Certificates() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 id="cert-title" className="text-xl font-black text-brand-900 sm:text-2xl">گواهینامه‌ها و عضویت‌ها</h2>
           <div className="flex items-center gap-2">
-            <span aria-live="polite" aria-atomic="true" className="me-2 text-sm font-bold text-brand-700">
-              {number.format(range.first + 1)}
-              {range.last > range.first + 1 && ` تا ${number.format(range.last)}`}
-              {" از "}{number.format(credentials.length)}
-            </span>
             {[-1, 1].map(delta => (
               <button key={delta} type="button" aria-controls="cert-track"
                 aria-label={delta === 1 ? "گواهی بعدی" : "گواهی قبلی"}
