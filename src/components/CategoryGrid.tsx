@@ -13,7 +13,7 @@ export default function CategoryGrid({ heading = true }: { heading?: boolean }) 
           <Link href={`/categories/${item.slug}`} key={item.slug}>
             <div className="catalog-cover">
               <Image
-                src={item.slug === "precision-parts" ? "/images/catalog-machined-parts.jpg" : `/images/${item.slug}.jpg`}
+                src={`/images/${item.slug}.jpg`}
                 alt="" fill unoptimized
               />
             </div>
